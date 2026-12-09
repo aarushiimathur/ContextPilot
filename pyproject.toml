@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "contextpilot"
+version = "0.1.0"
+description = "Query-aware context optimization for LLM applications"
+requires-python = ">=3.11,<3.12"
+dependencies = ["tiktoken>=0.7,<1", "pydantic>=2,<3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<10", "jupyter", "ipykernel"]
+ml = ["torch", "transformers", "sentence-transformers", "numpy", "scikit-learn"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

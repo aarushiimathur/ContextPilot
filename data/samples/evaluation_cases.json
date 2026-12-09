@@ -1,0 +1,62 @@
+[
+    {
+        "id": "ENV001",
+        "domain": "environment",
+        "query": "What are the advantages of renewable energy?",
+        "context": "Renewable energy reduces greenhouse gas emissions. Solar energy reduces dependence on fossil fuels. Java supports object-oriented programming. Renewable energy reduces greenhouse gas emissions. Renewable energy improves energy security.",
+        "required_evidence": [
+            ["reduces greenhouse gas emissions", "lowers greenhouse gas emissions"],
+            ["reduces dependence on fossil fuels"],
+            ["improves energy security"]
+        ],
+        "token_budget": 64
+    },
+    {
+        "id": "FIN001",
+        "domain": "finance",
+        "query": "How did the company's financial performance change?",
+        "context": "Revenue increased by 15%. Operating expenses decreased by 8%. Revenue increased by 15%. The office has blue walls. Net profit increased by 12%.",
+        "required_evidence": [
+            ["revenue increased by 15%"],
+            ["operating expenses decreased by 8%"],
+            ["net profit increased by 12%"]
+        ],
+        "token_budget": 64
+    },
+    {
+        "id": "TECH001",
+        "domain": "technology",
+        "query": "What are the benefits of Docker?",
+        "context": "Docker provides consistent application environments. Docker simplifies application deployment. Basketball is a team sport. Docker provides consistent application environments. Docker improves application portability.",
+        "required_evidence": [
+            ["consistent application environments"],
+            ["simplifies application deployment"],
+            ["improves application portability"]
+        ],
+        "token_budget": 64
+    },
+    {
+        "id": "EDU001",
+        "domain": "education",
+        "query": "What are the benefits of online learning?",
+        "context": "Online learning provides flexible schedules. Online learning improves access to educational resources. Cars require regular maintenance. Online learning provides flexible schedules. Online learning supports self-paced study.",
+        "required_evidence": [
+            ["flexible schedules"],
+            ["access to educational resources"],
+            ["self-paced study"]
+        ],
+        "token_budget": 64
+    },
+    {
+        "id": "HEALTH001",
+        "domain": "healthcare",
+        "query": "What are the benefits of regular physical activity?",
+        "context": "Regular physical activity supports cardiovascular health. Exercise can improve sleep quality. Python supports multiple programming paradigms. Regular physical activity supports cardiovascular health. Exercise can improve muscular strength.",
+        "required_evidence": [
+            ["supports cardiovascular health"],
+            ["improve sleep quality"],
+            ["improve muscular strength"]
+        ],
+        "token_budget": 64
+    }
+]

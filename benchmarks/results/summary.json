@@ -1,0 +1,12 @@
+{
+    "total_cases": 5,
+    "total_original_tokens": 165,
+    "total_optimized_tokens": 102,
+    "overall_token_reduction_percent": 38.18181818181818,
+    "average_token_reduction_percent": 38.1626871178579,
+    "average_evidence_precision": 1.0,
+    "average_evidence_recall": 1.0,
+    "average_evidence_f1": 1.0,
+    "budget_compliance_percent": 100,
+    "average_latency_ms": 67.44932001456618
+}

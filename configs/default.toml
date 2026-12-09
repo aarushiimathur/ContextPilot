@@ -1,0 +1,4 @@
+[tokenization]
+encoding = "cl100k_base"
+context_budget = 512
+# Reserved for later configuration loading.
