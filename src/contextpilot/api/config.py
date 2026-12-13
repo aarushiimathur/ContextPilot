@@ -8,6 +8,9 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from contextpilot.core.adaptive import Strategy
 
 
+DEFAULT_GEMINI_MODEL = "gemini-3.1-flash-lite"
+
+
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="CONTEXTPILOT_", env_file=".env", extra="ignore")
 
@@ -16,7 +19,7 @@ class Settings(BaseSettings):
     public_mode: bool = False
     forwarded_allow_ips: str = "127.0.0.1"
     demo_code: SecretStr | None = None
-    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_model: str = DEFAULT_GEMINI_MODEL
     request_timeout: float = Field(100, gt=0, le=600)
     client_requests_per_minute: int = Field(30, ge=1, le=1000)
     global_requests_per_minute: int = Field(90, ge=1, le=10000)

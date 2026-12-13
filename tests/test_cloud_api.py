@@ -133,3 +133,53 @@ def test_gemini_multimodal_and_safe_failure(tmp_path):
     with pytest.raises(ApiError, match="rate limit") as failure:
         provider.generate("Sum?")
     assert "private diagnostics" not in failure.value.message
+
+
+def test_gemini_lists_only_generation_models():
+    from contextlib import nullcontext
+
+    from contextpilot.providers.gemini import GeminiProvider
+
+    client = SimpleNamespace(models=SimpleNamespace(list=lambda: iter([
+        SimpleNamespace(name="models/gemini-3.1-flash-lite", supported_actions=["generateContent"]),
+        SimpleNamespace(name="models/embedding-only", supported_actions=["embedContent"]),
+        SimpleNamespace(name="models/unknown", supported_actions=None),
+        SimpleNamespace(name="models/another-model", supported_actions=["countTokens", "generateContent"]),
+    ])))
+    provider = GeminiProvider(" models/gemini-3.1-flash-lite ", "mock", 10,
+                             client_factory=lambda **_: nullcontext(client))
+    assert provider.model == "gemini-3.1-flash-lite"
+    assert provider.list_generation_models() == ["another-model", "gemini-3.1-flash-lite"]
+
+
+@pytest.mark.parametrize(("status_code", "status", "reason", "expected"), [
+    (400, "INVALID_ARGUMENT", "API_KEY_INVALID", "provider_authentication"),
+    (401, "UNAUTHENTICATED", None, "provider_authentication"),
+    (403, "PERMISSION_DENIED", None, "provider_permission"),
+    (403, "PERMISSION_DENIED", "QUOTA_EXCEEDED", "provider_rate_limit"),
+    (404, "NOT_FOUND", None, "provider_model_unavailable"),
+    (429, "RESOURCE_EXHAUSTED", None, "provider_rate_limit"),
+    (503, "UNAVAILABLE", None, "provider_service_unavailable"),
+    (400, "FAILED_PRECONDITION", None, "provider_request_invalid"),
+])
+def test_gemini_error_categories(status_code, status, reason, expected):
+    from contextlib import nullcontext
+
+    from google.genai import errors
+
+    from contextpilot.api.errors import ApiError
+    from contextpilot.providers.gemini import GeminiProvider
+
+    def fail(*args, **kwargs):
+        raise errors.ClientError(status_code, {"error": {
+            "status": status, "message": "provider internals", "details": [{"reason": reason}],
+        }})
+
+    client = SimpleNamespace(models=SimpleNamespace(list=fail, generate_content=fail))
+    provider = GeminiProvider("gemini-3.1-flash-lite", "mock", 10, client_factory=lambda **_: nullcontext(client))
+    for check in (provider.list_generation_models, lambda: provider.generate("Test")):
+        with pytest.raises(ApiError) as failure:
+            check()
+        assert failure.value.code == expected
+        assert "provider internals" not in failure.value.message
+        assert failure.value.__suppress_context__
