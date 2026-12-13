@@ -90,8 +90,10 @@ class GeminiProvider:
             )
 
             with self.client_factory(
+                vertexai=False,
                 api_key=self.key,
                 http_options=types.HttpOptions(
+                    api_version="v1beta",
                     timeout=int(self.timeout * 1000),
                     retry_options=types.HttpRetryOptions(
                         attempts=1
