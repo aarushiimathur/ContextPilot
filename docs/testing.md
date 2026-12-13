@@ -1,28 +1,105 @@
-# Testing
+# Testing and Evaluation
 
-```powershell
-conda activate contextpilot
+## Automated tests
+
+From the repository root, with the dependencies installed:
+
+```cmd
 python -m pytest -q
-npm.cmd --prefix frontend run lint
-npm.cmd --prefix frontend run typecheck
-npm.cmd --prefix frontend run test
-npm.cmd --prefix frontend run build
 ```
 
-The Python suite preserves the engine regressions and exercises the HTTP API, SDK, input validation, upload storage, bounded inference, jobs, and benchmark retrieval. Routine API tests inject encoder doubles and mocked generation. Engine tests use locally cached model artifacts where applicable.
+| Test area | Test files |
+| --- | --- |
+| Text processing | `test_segmenter.py`, `test_exact_dedup.py`, `test_semantic_dedup.py`, `test_compressor.py`, `test_relevance.py` |
+| Encoders and images | `test_text_encoder.py`, `test_image_encoder.py`, `test_image_processor.py` |
+| Schemas and budgets | `test_schemas.py`, `test_multimodal_schemas.py`, `test_counter.py`, `test_budget.py` |
+| Engine | `test_pipeline.py`, `test_multimodal_pipeline.py`, `test_adaptive.py`, `test_tables.py`, `test_evaluation.py` |
+| Application | `test_application.py`, `test_cloud_api.py`, `test_document_uploads.py`, `test_streamlit_app.py` |
 
-## Browser integration
+Frontend checks (from `frontend/`):
 
-Start the backend and frontend, then run:
-
-```powershell
-npm.cmd --prefix frontend run test:e2e
-$env:CONTEXTPILOT_E2E_LIVE = "1"
-npm.cmd --prefix frontend run test:e2e
+```cmd
+npm ci
+npm test
+npm run typecheck
+npm run lint
+npm run build
+npx playwright install chromium
+npm run test:e2e
 ```
 
-Playwright uses installed Microsoft Edge by default. Set `CONTEXTPILOT_E2E_BROWSER=chrome` to use installed Chrome, or configure another Playwright channel. `CONTEXTPILOT_E2E_URL` selects the frontend origin. The browser workflow attaches the included note, two image files, and CSV ledger, applies a Q1 filter, verifies the exact packed total, views the trace and analytics, and exports results. The live test separately generates an answer and runs a comparison job against Ollama. Browser failures retain screenshots and traces. The desktop browser and mobile viewport tests share the local API. CPU inference can take several minutes for the live test.
+Browser tests may require local services and model dependencies according to their configuration.
 
-The document browser suite uses the active Python environment to generate synthetic PDFs and DOCX fixtures. Set `CONTEXTPILOT_E2E_PYTHON` to the Conda environment's Python executable when it is outside the browser runner's PATH. The suite verifies page references, Word table aggregation, and combined document, image, and CSV optimization. Set `CONTEXTPILOT_E2E_LIVE=1` to include document generation and comparison.
+## Benchmarks
 
-The existing benchmark corpus and measured reports are unchanged. The full held-out LLM benchmark is a separate, deliberately expensive evaluation.
+Run from the repository root:
+
+```cmd
+python -m benchmarks.run_benchmark
+python -m benchmarks.multimodal_benchmark
+python -m benchmarks.structured_benchmark
+python -m benchmarks.adaptive_benchmark --mode fast
+```
+
+For a small generation-enabled adaptive run (requires a working local model):
+
+```cmd
+python -m benchmarks.adaptive_benchmark --mode full --case-count 2 --variant adaptive --variant fixed --output benchmarks/results/local_smoke.json
+```
+
+The adaptive benchmark supports development/evaluation splits, seeded case selection, variant selection and ablations of relevance, deduplication, compression, fusion and budgeting.
+
+## Evaluation metrics
+
+| Metric | Meaning |
+| --- | --- |
+| Context reduction | Percentage reduction in estimated context tokens relative to baseline. |
+| Evidence precision | Relevant retained evidence divided by all retained evidence. |
+| Evidence recall | Relevant retained evidence divided by expected relevant evidence. |
+| Evidence F1 | Harmonic mean of evidence precision and recall. |
+| Budget compliance | Fraction of runs satisfying the configured budget. |
+| Answer correctness | Benchmark-specific answer evaluation when generation is enabled. |
+| Latency | Optimization, generation and end-to-end timings where available. |
+
+## Saved results
+
+### Text benchmark (5 cases)
+
+Source: `benchmarks/results/summary.json`.
+
+| Metric | Result |
+| --- | ---: |
+| Original tokens | 165 |
+| Optimized tokens | 102 |
+| Overall token reduction | 38.18% |
+| Mean evidence precision / recall / F1 | 100% / 100% / 100% |
+| Budget compliance | 100% |
+| Mean latency | 67.45 ms |
+
+### Adaptive fast benchmark (60 cases per variant)
+
+Source: `benchmarks/results/adaptive_fast.json`, all-case summary.
+
+| Variant | Mean context reduction | Evidence precision | Evidence recall | Budget compliance |
+| --- | ---: | ---: | ---: | ---: |
+| Raw | 0.00% | 57.78% | 100.00% | 91.67% |
+| Text only | 13.57% | 64.53% | 95.83% | 91.67% |
+| Text + image | 13.57% | 70.11% | 95.83% | 91.67% |
+| Fixed | 44.00% | 68.73% | 87.50% | 100.00% |
+| Adaptive | 34.67% | 63.97% | 91.67% | 100.00% |
+
+Adaptive optimization trades some compression and precision for higher recall than fixed optimization. Several ablations have identical aggregate results to adaptive mode; this benchmark does not establish independent benefits for every component.
+
+### Generation smoke benchmark
+
+Source: `benchmarks/results/adaptive_smoke.json`. Both fixed and adaptive variants report correct answers on two development cases. Adaptive mean actual prompt usage is 324 tokens versus 320.5 for fixed. This tiny sample is a smoke check, not a general accuracy estimate.
+
+## Limitations and reproducibility
+
+- Results above are existing repository artifacts, not newly executed tests.
+- Fast mode does not report actual LLM prompt usage or answer correctness.
+- Small sample results should not be generalized to enterprise-scale workloads.
+- Latency varies with hardware, model downloads, provider and cache state.
+- No claim of a fresh automated test pass, production readiness or measured monetary savings is made here.
+
+[Back to README](../README.md)
