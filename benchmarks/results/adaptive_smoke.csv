@@ -1,0 +1,24 @@
+case_id,domain,split,family,variant,status,strategy,estimated_context_tokens,estimated_model_prompt_tokens,actual_prompt_tokens,output_tokens,evidence_precision,evidence_recall,evidence_matches,evidence_required,answer_correct,numerical_answer_correct,deterministic_aggregate_correct,images_retained,images_available,image_bytes,image_transport_base64_bytes,raw_table_tokens,table_tokens,budget_compliant,measured_model_budget_satisfied,optimization_ms,llm_ms,end_to_end_ms,fallback_attempted,fallback_used,missing_evidence,answer,context_reduction_pct,prompt_reduction_pct,table_reduction_pct
+environment-aggregation,environment,development,aggregation,fixed,ok,fixed,34,,158,39,1.0,1.0,3,3,True,True,True,0,0,0,0,123,34,True,,159.907,11515.597,11676.517,False,False,[],"Based on the provided context:
+
+The Q1 2025 total quantity in the Alder ledger is 107 samples.
+
+Source: Table ""alder_ledger""",,,72.36
+environment-aggregation,environment,development,aggregation,adaptive,ok,conservative,34,212,158,15,1.0,1.0,3,3,True,True,True,0,0,0,0,123,34,True,True,211.233,4213.794,4426.118,False,False,[],"Source: Table ""alder_ledger""
+
+107 samples",,,72.36
+finance-three_modalities,finance,development,three_modalities,adaptive,ok,conservative,75,602,490,91,0.625,1.0,5,5,True,True,True,1,2,2514,11500,102,34,True,True,684.976,59722.288,60416.241,False,False,[],"Here's the breakdown of the answers based on the provided context and table:
+
+1.  **What is the Q1 2025 total quantity in the Granite ledger, in credits?**
+    59 credits
+
+2.  **What protocol does the signed Granite invoice memo use?**
+    Granite ledger protocol
+
+3.  **What Q2 value does the Granite invoice chart show?**
+    73",,,66.67
+finance-three_modalities,finance,development,three_modalities,fixed,ok,fixed,68,,483,79,0.7142857142857143,1.0,5,5,True,True,True,1,2,2514,11500,102,34,True,,901.274,64540.729,65452.942,False,False,[],"Here's the breakdown of the answers based on the provided context and image:
+
+*   **Q1 2025 total quantity in the Granite ledger, in credits?** 59
+*   **What protocol does the signed Granite invoice memo use?** Granite ledger protocol
+*   **What Q2 value does the Granite invoice chart show?** 73",,,66.67

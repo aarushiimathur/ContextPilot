@@ -1,0 +1,219 @@
+{
+  "tokenizer": "cl100k_base",
+  "repetitions": 3,
+  "expected_ledger_total_usd": "1234.57",
+  "llm_model": "gemma3:4b",
+  "cases": [
+    {
+      "name": "three_modalities",
+      "measurements": [
+        {
+          "mode": "raw",
+          "estimated_context_tokens": 981,
+          "image_count": 3,
+          "image_bytes": 13298,
+          "evidence_retention": {
+            "applicable_table_rows": 1.0,
+            "accounting_basis": 1.0,
+            "revenue_chart": 1.0
+          },
+          "mean_evidence_retention": 1.0,
+          "deterministic_total_correct": null,
+          "median_preparation_ms": 0.998,
+          "budgets_met": {
+            "context": false,
+            "image_count": false,
+            "image_bytes": true
+          },
+          "llm": {
+            "answer": "The total Q1 2025 East ledger revenue in USD is 50 + 50 = 100. The ledger accounting basis is cash basis. The separate quarterly revenue chart's Q4 value is 100.",
+            "model": "gemma3:4b",
+            "input_tokens": 2307,
+            "output_tokens": 53,
+            "total_tokens": 2360,
+            "latency_ms": 154508.01220000722,
+            "load_duration_ms": 10331.74,
+            "done_reason": "stop"
+          },
+          "llm_total_correct": false,
+          "llm_chart_value_present": true,
+          "llm_accounting_basis_present": true,
+          "context_token_reduction_percent": 0.0,
+          "llm_prompt_token_reduction_percent": 0.0
+        },
+        {
+          "mode": "text_only",
+          "estimated_context_tokens": 960,
+          "image_count": 3,
+          "image_bytes": 13298,
+          "evidence_retention": {
+            "applicable_table_rows": 1.0,
+            "accounting_basis": 1.0,
+            "revenue_chart": 1.0
+          },
+          "mean_evidence_retention": 1.0,
+          "deterministic_total_correct": null,
+          "median_preparation_ms": 143.561,
+          "budgets_met": {
+            "context": false,
+            "image_count": false,
+            "image_bytes": true
+          },
+          "llm": {
+            "answer": "Here's the breakdown of the requested information:\n\n*   **Total Q1 2025 East ledger revenue in USD:** The total revenue for Q1 2025 from the East ledger is 50 + 65 + 80 = 195 USD.\n*   **Ledger accounting basis:** The ledger uses cash basis accounting.\n*   **Separate quarterly revenue chart's Q4 value:** The Q4 value from the chart is 100.",
+            "model": "gemma3:4b",
+            "input_tokens": 2285,
+            "output_tokens": 106,
+            "total_tokens": 2391,
+            "latency_ms": 153221.89610009082,
+            "load_duration_ms": 11.3422,
+            "done_reason": "stop"
+          },
+          "llm_total_correct": false,
+          "llm_chart_value_present": true,
+          "llm_accounting_basis_present": true,
+          "context_token_reduction_percent": 2.14,
+          "llm_prompt_token_reduction_percent": 0.95
+        },
+        {
+          "mode": "text_image",
+          "estimated_context_tokens": 960,
+          "image_count": 1,
+          "image_bytes": 1194,
+          "evidence_retention": {
+            "applicable_table_rows": 1.0,
+            "accounting_basis": 1.0,
+            "revenue_chart": 1.0
+          },
+          "mean_evidence_retention": 1.0,
+          "deterministic_total_correct": null,
+          "median_preparation_ms": 410.107,
+          "budgets_met": {
+            "context": false,
+            "image_count": true,
+            "image_bytes": true
+          },
+          "llm": {
+            "answer": "The total Q1 2025 East ledger revenue in USD is 50 + 65 + 80 = 195. The ledger accounting basis is cash basis. The separate quarterly revenue chart's Q4 value is 100.",
+            "model": "gemma3:4b",
+            "input_tokens": 1745,
+            "output_tokens": 57,
+            "total_tokens": 1802,
+            "latency_ms": 76629.97750006616,
+            "load_duration_ms": 52.0255,
+            "done_reason": "stop"
+          },
+          "llm_total_correct": false,
+          "llm_chart_value_present": true,
+          "llm_accounting_basis_present": true,
+          "context_token_reduction_percent": 2.14,
+          "llm_prompt_token_reduction_percent": 24.36
+        },
+        {
+          "mode": "full",
+          "estimated_context_tokens": 45,
+          "image_count": 1,
+          "image_bytes": 1194,
+          "evidence_retention": {
+            "applicable_table_rows": 1.0,
+            "accounting_basis": 1.0,
+            "revenue_chart": 1.0
+          },
+          "mean_evidence_retention": 1.0,
+          "deterministic_total_correct": true,
+          "median_preparation_ms": 757.399,
+          "budgets_met": {
+            "context": true,
+            "image_count": true,
+            "image_bytes": true
+          },
+          "llm": {
+            "answer": "Here's the breakdown of the answer based on the provided context and image:\n\n*   **Total Q1 2025 East ledger revenue in USD:** 1234.57 (from the table \"east_ledger\")\n*   **Ledger accounting basis:** Cash basis accounting (from the context)\n*   **Chart value for Q4:** 100 (from the chart)",
+            "model": "gemma3:4b",
+            "input_tokens": 456,
+            "output_tokens": 88,
+            "total_tokens": 544,
+            "latency_ms": 48593.9097001683,
+            "load_duration_ms": 6.9311,
+            "done_reason": "stop"
+          },
+          "llm_total_correct": true,
+          "llm_chart_value_present": true,
+          "llm_accounting_basis_present": true,
+          "context_token_reduction_percent": 95.41,
+          "llm_prompt_token_reduction_percent": 80.23
+        }
+      ]
+    },
+    {
+      "name": "table_only",
+      "measurements": [
+        {
+          "mode": "raw",
+          "estimated_context_tokens": 951,
+          "image_count": 0,
+          "image_bytes": 0,
+          "evidence_retention": {
+            "applicable_table_rows": 1.0
+          },
+          "mean_evidence_retention": 1.0,
+          "deterministic_total_correct": null,
+          "median_preparation_ms": 1.183,
+          "budgets_met": {
+            "context": false,
+            "image_count": true,
+            "image_bytes": true
+          },
+          "llm": {
+            "answer": "The provided data only contains revenue for the months of February, March, April, May, June, July, August, September, October, November, and December 2025. It does not contain data for Q1 2025. Therefore, it is impossible to answer the question.",
+            "model": "gemma3:4b",
+            "input_tokens": 1447,
+            "output_tokens": 63,
+            "total_tokens": 1510,
+            "latency_ms": 36335.14799992554,
+            "load_duration_ms": 12.6416,
+            "done_reason": "stop"
+          },
+          "llm_total_correct": false,
+          "llm_chart_value_present": null,
+          "llm_accounting_basis_present": null,
+          "context_token_reduction_percent": 0.0,
+          "llm_prompt_token_reduction_percent": 0.0
+        },
+        {
+          "mode": "full",
+          "estimated_context_tokens": 36,
+          "image_count": 0,
+          "image_bytes": 0,
+          "evidence_retention": {
+            "applicable_table_rows": 1.0
+          },
+          "mean_evidence_retention": 1.0,
+          "deterministic_total_correct": true,
+          "median_preparation_ms": 165.685,
+          "budgets_met": {
+            "context": true,
+            "image_count": true,
+            "image_bytes": true
+          },
+          "llm": {
+            "answer": "1234.57 [east_ledger]",
+            "model": "gemma3:4b",
+            "input_tokens": 158,
+            "output_tokens": 13,
+            "total_tokens": 171,
+            "latency_ms": 6497.622100170702,
+            "load_duration_ms": 11.6612,
+            "done_reason": "stop"
+          },
+          "llm_total_correct": true,
+          "llm_chart_value_present": null,
+          "llm_accounting_basis_present": null,
+          "context_token_reduction_percent": 96.21,
+          "llm_prompt_token_reduction_percent": 89.08
+        }
+      ]
+    }
+  ],
+  "full_mode_prompt": "Optimized provider with source guidance for supplied tables"
+}

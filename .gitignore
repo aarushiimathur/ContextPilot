@@ -1,4 +1,11 @@
 .env
+.streamlit/secrets.toml
+.env.*
+!.env.example
+*.log
+/.vercel/
+/uploads/
+/extracted/
 __pycache__/
 *.pyc
 .pytest_cache/
@@ -13,3 +20,17 @@ dist/
 *.pth
 *.bin
 .cache/
+# Generated optimized images
+data/optimized_images/
+.contextpilot/
+frontend/node_modules/
+frontend/playwright-report/
+frontend/test-results/
+frontend/.vite/
+
+# Python cache
+__pycache__/
+.pytest_cache/
+
+# Environment secrets
+.env
