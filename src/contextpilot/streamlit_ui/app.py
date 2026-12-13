@@ -6,7 +6,6 @@ from pathlib import Path
 import streamlit as st
 from streamlit.errors import StreamlitSecretNotFoundError
 
-from contextpilot.api.config import DEFAULT_GEMINI_MODEL
 from contextpilot.api.errors import ApiError
 from contextpilot.streamlit_ui.playground import clear_evidence, playground
 from contextpilot.streamlit_ui.runtime import (
@@ -139,7 +138,7 @@ def main(root: Path):
     gemini_opt_in = config_value("CP_STREAMLIT_PUBLIC_GEMINI").strip().casefold() in {"1", "true"}
     public_gemini = open_demo and gemini_opt_in and bool(key)
     models = {"ollama": config_value("CP_OLLAMA_MODEL", "gemma3:4b"),
-              "gemini": config_value("CP_GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL}
+              "gemini": config_value("CP_GEMINI_MODEL", "gemini-3.5-flash-lite")}
     modes = ["gemini"] if public_gemini else ["disabled", *(["ollama"] if local else []),
                                               *(["gemini"] if key and not open_demo else [])]
     mode = "gemini" if public_gemini else st.session_state.get("provider", "disabled")
