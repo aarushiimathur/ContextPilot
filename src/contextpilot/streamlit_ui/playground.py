@@ -162,12 +162,17 @@ def playground(runtime, root, mode, model, key, url, *, public_gemini=False):
     optimize = actions[1].button("Optimize context", type="primary", width="stretch")
     consent = False
     if mode == "gemini":
-        st.caption("Google may use free-tier inputs to improve its products.")
+        scope = (revision, evidence_key(files, text, query))
+        if st.session_state.get("gemini_consent_scope") != scope:
+            st.session_state["gemini_consent_scope"] = scope
+            st.session_state["gemini_consent"] = False
+        st.caption("Check the consent box before sending evidence to Gemini. "
+                   "Google may use free-tier inputs to improve its products.")
         consent = st.checkbox(
             "Allow Google Gemini to receive this evidence and query, including raw evidence if I choose comparison.",
-            key="consent_" + evidence_key(files, text, query),
+            key="gemini_consent",
         )
-    locked = mode == "disabled" or (mode == "gemini" and not consent)
+    locked = mode == "disabled"
     generate = actions[2].button("Optimize & generate", disabled=locked, width="stretch")
     compare = actions[3].button("Compare baseline", disabled=locked, width="stretch")
     try:
@@ -180,6 +185,8 @@ def playground(runtime, root, mode, model, key, url, *, public_gemini=False):
         plans = inspect_controls(files)
         action = "optimize" if optimize else "generate" if generate else "compare" if compare else None
         if action:
+            if mode == "gemini" and action != "optimize" and not consent:
+                raise ApiError(403, "consent_required", "Check the consent box before sending evidence to Gemini.")
             session_rate().take()
             provider_session = st.session_state.setdefault("public_gemini_calls", deque()) if public_gemini else None
             with st.status("Preparing evidence…") as progress:

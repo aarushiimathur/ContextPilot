@@ -86,6 +86,10 @@ def test_public_gemini_buttons_require_consent(monkeypatch, runtime, action):
     monkeypatch.setattr(app, "get_runtime", lambda: runtime)
     runtime.provider_factory = lambda *_: Provider()
     app_test = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=30).run()
+    app_test.session_state["provider"] = "disabled"
+    app_test.sidebar.radio[0].set_value("Settings").run()
+    provider = next(widget for widget in app_test.radio if widget.label == "Language model provider")
+    assert provider.options == ["Hosted Gemini"]
     app_test.sidebar.radio[0].set_value("Query Playground").run()
     app_test.text_area[0].input("Who approved it?")
     app_test.text_area[1].input("Lee approved it.").run()
@@ -93,8 +97,11 @@ def test_public_gemini_buttons_require_consent(monkeypatch, runtime, action):
     def button(label):
         return next(widget for widget in app_test.button if widget.label == label)
 
-    assert button("Optimize & generate").disabled and button("Compare baseline").disabled
+    assert not button("Optimize & generate").disabled and not button("Compare baseline").disabled
     assert not button("Optimize context").disabled
+    button(action).click().run()
+    assert any("Check the consent box" in error.value for error in app_test.error)
+    assert not runtime.public_gemini.calls
     app_test.checkbox[0].check().run()
     assert not button("Optimize & generate").disabled and not button("Compare baseline").disabled
     button(action).click().run()
@@ -108,7 +115,24 @@ def test_public_gemini_buttons_require_consent(monkeypatch, runtime, action):
         assert result["generation"]["output_tokens"] == 9
         assert len(runtime.public_gemini.calls) == 1
     app_test.text_area[1].input("Alex approved it.").run()
-    assert button("Optimize & generate").disabled
+    assert not app_test.checkbox[0].value
+    button("Optimize & generate").click().run()
+    assert any("Check the consent box" in error.value for error in app_test.error)
+
+
+def test_public_gemini_missing_key_explains_disabled_buttons(monkeypatch, runtime):
+    from contextpilot.streamlit_ui import app
+
+    monkeypatch.setenv("CP_STREAMLIT_LOCAL", "false")
+    monkeypatch.setenv("CP_STREAMLIT_PUBLIC_OPTIMIZATION", "true")
+    monkeypatch.setenv("CP_STREAMLIT_PUBLIC_GEMINI", "true")
+    monkeypatch.setenv("CP_GEMINI_API_KEY", " ")
+    monkeypatch.setattr(app, "get_runtime", lambda: runtime)
+    page = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=30).run()
+    page.sidebar.radio[0].set_value("Query Playground").run()
+    assert any("needs a Gemini server API key" in item.value for item in page.info)
+    assert all(button.disabled for button in page.button
+               if button.label in {"Optimize & generate", "Compare baseline"})
 
 
 def test_public_gemini_quota_and_optimization_fallback(runtime):

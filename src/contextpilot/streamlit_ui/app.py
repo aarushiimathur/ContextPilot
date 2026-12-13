@@ -69,12 +69,11 @@ def expiry_clock():
         st.rerun()
 
 
-def settings(modes, models):
+def settings(modes, models, mode):
     st.title("Settings")
     st.caption("Changes apply to the next run in this browser session.")
     prefs = st.session_state.get("preferences", {})
     with st.form("workspace_settings"):
-        mode = st.session_state.get("provider", "disabled")
         mode = st.radio("Language model provider", modes, index=modes.index(mode), format_func=LABELS.get, horizontal=True)
         if mode != "disabled":
             st.caption("Available model IDs are configured on the server.")
@@ -135,12 +134,14 @@ def main(root: Path):
     if not local and not open_demo:
         authenticate(runtime, access_code)
     expiry_clock()
-    key = config_value("CP_GEMINI_API_KEY")
-    public_gemini = open_demo and config_value("CP_STREAMLIT_PUBLIC_GEMINI").casefold() in {"1", "true"}
+    key = config_value("CP_GEMINI_API_KEY").strip()
+    gemini_opt_in = config_value("CP_STREAMLIT_PUBLIC_GEMINI").strip().casefold() in {"1", "true"}
+    public_gemini = open_demo and gemini_opt_in and bool(key)
     models = {"ollama": config_value("CP_OLLAMA_MODEL", "gemma3:4b"),
               "gemini": config_value("CP_GEMINI_MODEL", "gemini-3.5-flash-lite")}
-    modes = ["disabled", *(["ollama"] if local else []), *(["gemini"] if key and (not open_demo or public_gemini) else [])]
-    mode = st.session_state.get("provider", "gemini" if public_gemini and key else "disabled")
+    modes = ["gemini"] if public_gemini else ["disabled", *(["ollama"] if local else []),
+                                              *(["gemini"] if key and not open_demo else [])]
+    mode = "gemini" if public_gemini else st.session_state.get("provider", "disabled")
     if mode not in modes:
         mode = "disabled"
         st.session_state["provider"] = mode
@@ -161,6 +162,11 @@ def main(root: Path):
     if page == "Overview":
         overview(directory, LABELS[mode], runtime.pool)
     elif page == "Query Playground":
+        if open_demo and not public_gemini:
+            if gemini_opt_in:
+                st.info("Generation is unavailable. This deployment needs a Gemini server API key.")
+            else:
+                st.info("Public Gemini generation is turned off for this deployment.")
         playground(runtime, root, mode, models.get(mode, ""), key,
                    config_value("CP_OLLAMA_URL", "http://127.0.0.1:11434"), public_gemini=public_gemini)
     elif page == "Optimization Explorer":
@@ -170,6 +176,6 @@ def main(root: Path):
     elif page == "Benchmark Dashboard":
         benchmarks(directory)
     elif page == "Settings":
-        settings(modes, models)
+        settings(modes, models, mode)
     else:
         developer()
