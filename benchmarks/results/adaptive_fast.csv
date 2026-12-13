@@ -1,0 +1,601 @@
+case_id,domain,split,family,variant,status,strategy,estimated_context_tokens,estimated_model_prompt_tokens,actual_prompt_tokens,output_tokens,evidence_precision,evidence_recall,evidence_matches,evidence_required,answer_correct,numerical_answer_correct,deterministic_aggregate_correct,images_retained,images_available,image_bytes,image_transport_base64_bytes,raw_table_tokens,table_tokens,budget_compliant,measured_model_budget_satisfied,optimization_ms,llm_ms,end_to_end_ms,fallback_attempted,fallback_used,missing_evidence,answer,context_reduction_pct,prompt_reduction_pct,table_reduction_pct
+healthcare-visual,healthcare,development,visual,raw,ok,raw,0,,,,0.5,1.0,1,1,,,,2,2,16802,,0,0,True,,0.245,,0.281,False,False,[],,,,
+healthcare-visual,healthcare,development,visual,text_only,ok,fixed,0,,,,0.5,1.0,1,1,,,,2,2,16802,,0,0,True,,0.374,,0.41,False,False,[],,,,
+healthcare-visual,healthcare,development,visual,text_image,ok,fixed,0,,,,1.0,1.0,1,1,,,,1,2,2712,,0,0,True,,261.241,,261.288,False,False,[],,,,
+healthcare-visual,healthcare,development,visual,fixed,ok,fixed,0,,,,1.0,1.0,1,1,,,,1,2,2712,,0,0,True,,283.455,,283.499,False,False,[],,,,
+healthcare-visual,healthcare,development,visual,adaptive,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,2712,,0,0,True,,229.702,,229.75,False,False,[],,,,
+healthcare-visual,healthcare,development,visual,without_relevance,ok,conservative,0,803,,,0.5,1.0,1,1,,,,2,2,4970,,0,0,True,,246.32,,246.371,False,False,[],,,,
+healthcare-visual,healthcare,development,visual,without_deduplication,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,2712,,0,0,True,,203.123,,203.152,False,False,[],,,,
+healthcare-visual,healthcare,development,visual,without_compression,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,9285,,0,0,True,,130.468,,130.498,False,False,[],,,,
+healthcare-visual,healthcare,development,visual,without_fusion,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,2712,,0,0,True,,161.16,,161.185,False,False,[],,,,
+healthcare-visual,healthcare,development,visual,without_budgeting,ok,conservative,0,,,,1.0,1.0,1,1,,,,1,2,2712,,0,0,True,,159.171,,159.196,False,False,[],,,,
+technology-strict_budget,technology,evaluation,strict_budget,text_only,ok,fixed,102,,,,0.75,1.0,3,3,,,,0,0,0,,102,102,False,,0.344,,0.634,False,False,[],,0.0,,0.0
+technology-strict_budget,technology,evaluation,strict_budget,text_image,ok,fixed,102,,,,0.75,1.0,3,3,,,,0,0,0,,102,102,False,,0.31,,0.546,False,False,[],,0.0,,0.0
+technology-strict_budget,technology,evaluation,strict_budget,fixed,ok,fixed,0,,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,112.615,,112.8,False,False,[],,100.0,,100.0
+technology-strict_budget,technology,evaluation,strict_budget,adaptive,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,140.666,,140.792,False,False,"['required modality table', 'unavailable or incomplete aggregate quartz_ledger']",,100.0,,100.0
+technology-strict_budget,technology,evaluation,strict_budget,without_relevance,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,167.874,,168.11,False,False,"['required modality table', 'unavailable or incomplete aggregate quartz_ledger']",,100.0,,100.0
+technology-strict_budget,technology,evaluation,strict_budget,without_deduplication,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,234.245,,234.511,False,False,"['required modality table', 'unavailable or incomplete aggregate quartz_ledger']",,100.0,,100.0
+technology-strict_budget,technology,evaluation,strict_budget,without_compression,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,197.256,,197.532,False,False,"['required modality table', 'unavailable or incomplete aggregate quartz_ledger']",,100.0,,100.0
+technology-strict_budget,technology,evaluation,strict_budget,without_fusion,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,214.187,,214.675,False,False,"['required modality table', 'unavailable or incomplete aggregate quartz_ledger']",,100.0,,100.0
+technology-strict_budget,technology,evaluation,strict_budget,without_budgeting,ok,conservative,0,,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,211.962,,212.293,False,False,"['required modality table', 'unavailable or incomplete aggregate quartz_ledger']",,100.0,,100.0
+technology-strict_budget,technology,evaluation,strict_budget,raw,ok,raw,102,,,,0.75,1.0,3,3,,,,0,0,0,,102,102,False,,0.428,,0.921,False,False,[],,0.0,,0.0
+environment-text_image,environment,evaluation,text_image,text_image,ok,fixed,39,,,,0.5,1.0,2,2,,,,1,2,2548,,0,0,True,,682.74,,682.774,False,False,[],,15.22,,
+environment-text_image,environment,evaluation,text_image,fixed,ok,fixed,39,,,,0.5,1.0,2,2,,,,1,2,2548,,0,0,True,,628.12,,628.154,False,False,[],,15.22,,
+environment-text_image,environment,evaluation,text_image,adaptive,ok,conservative,39,542,,,0.5,1.0,2,2,,,,1,2,2548,,0,0,True,,378.175,,378.207,False,False,[],,15.22,,
+environment-text_image,environment,evaluation,text_image,without_relevance,ok,conservative,46,870,,,0.3333333333333333,1.0,2,2,,,,2,2,4806,,0,0,True,,487.182,,487.223,False,False,[],,0.0,,
+environment-text_image,environment,evaluation,text_image,without_deduplication,ok,conservative,39,542,,,0.5,1.0,2,2,,,,1,2,2548,,0,0,True,,441.44,,441.471,False,False,[],,15.22,,
+environment-text_image,environment,evaluation,text_image,without_compression,ok,conservative,39,542,,,0.5,1.0,2,2,,,,1,2,8825,,0,0,True,,341.644,,341.668,False,False,[],,15.22,,
+environment-text_image,environment,evaluation,text_image,without_fusion,ok,conservative,39,542,,,0.5,1.0,2,2,,,,1,2,2548,,0,0,True,,310.751,,310.782,False,False,[],,15.22,,
+environment-text_image,environment,evaluation,text_image,without_budgeting,ok,conservative,39,,,,0.5,1.0,2,2,,,,1,2,2548,,0,0,True,,319.166,,319.202,False,False,[],,15.22,,
+environment-text_image,environment,evaluation,text_image,raw,ok,raw,46,,,,0.3333333333333333,1.0,2,2,,,,2,2,16342,,0,0,True,,0.353,,0.386,False,False,[],,0.0,,
+environment-text_image,environment,evaluation,text_image,text_only,ok,fixed,39,,,,0.4,1.0,2,2,,,,2,2,16342,,0,0,True,,152.979,,153.007,False,False,[],,15.22,,
+finance-strict_budget,finance,evaluation,strict_budget,fixed,ok,fixed,0,,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,134.727,,134.865,False,False,[],,100.0,,100.0
+finance-strict_budget,finance,evaluation,strict_budget,adaptive,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,133.644,,133.801,False,False,"['required modality table', 'unavailable or incomplete aggregate granite_ledger']",,100.0,,100.0
+finance-strict_budget,finance,evaluation,strict_budget,without_relevance,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,150.938,,151.208,False,False,"['required modality table', 'unavailable or incomplete aggregate granite_ledger']",,100.0,,100.0
+finance-strict_budget,finance,evaluation,strict_budget,without_deduplication,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,136.192,,136.413,False,False,"['required modality table', 'unavailable or incomplete aggregate granite_ledger']",,100.0,,100.0
+finance-strict_budget,finance,evaluation,strict_budget,without_compression,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,151.239,,151.457,False,False,"['required modality table', 'unavailable or incomplete aggregate granite_ledger']",,100.0,,100.0
+finance-strict_budget,finance,evaluation,strict_budget,without_fusion,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,126.192,,126.376,False,False,"['required modality table', 'unavailable or incomplete aggregate granite_ledger']",,100.0,,100.0
+finance-strict_budget,finance,evaluation,strict_budget,without_budgeting,ok,conservative,0,,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,129.636,,129.798,False,False,"['required modality table', 'unavailable or incomplete aggregate granite_ledger']",,100.0,,100.0
+finance-strict_budget,finance,evaluation,strict_budget,raw,ok,raw,102,,,,0.75,1.0,3,3,,,,0,0,0,,102,102,False,,0.281,,0.445,False,False,[],,0.0,,0.0
+finance-strict_budget,finance,evaluation,strict_budget,text_only,ok,fixed,102,,,,0.75,1.0,3,3,,,,0,0,0,,102,102,False,,0.407,,0.672,False,False,[],,0.0,,0.0
+finance-strict_budget,finance,evaluation,strict_budget,text_image,ok,fixed,102,,,,0.75,1.0,3,3,,,,0,0,0,,102,102,False,,0.508,,0.872,False,False,[],,0.0,,0.0
+technology-temporal,technology,evaluation,temporal,adaptive,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,360.93,,361.49,False,False,['required modality text'],,68.55,,68.55
+technology-temporal,technology,evaluation,temporal,without_relevance,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,280.802,,281.075,False,False,['required modality text'],,68.55,,68.55
+technology-temporal,technology,evaluation,temporal,without_deduplication,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,237.293,,237.64,False,False,['required modality text'],,68.55,,68.55
+technology-temporal,technology,evaluation,temporal,without_compression,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,250.673,,251.244,False,False,['required modality text'],,68.55,,68.55
+technology-temporal,technology,evaluation,temporal,without_fusion,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,244.091,,244.524,False,False,['required modality text'],,68.55,,68.55
+technology-temporal,technology,evaluation,temporal,without_budgeting,ok,conservative,39,,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,278.767,,279.187,False,False,['required modality text'],,68.55,,68.55
+technology-temporal,technology,evaluation,temporal,raw,ok,raw,124,,,,1.0,1.0,4,4,,,,0,0,0,,124,124,True,,0.542,,1.141,False,False,[],,0.0,,0.0
+technology-temporal,technology,evaluation,temporal,text_only,ok,fixed,124,,,,1.0,1.0,4,4,,,,0,0,0,,124,124,True,,0.513,,0.944,False,False,[],,0.0,,0.0
+technology-temporal,technology,evaluation,temporal,text_image,ok,fixed,124,,,,1.0,1.0,4,4,,,,0,0,0,,124,124,True,,0.551,,1.028,False,False,[],,0.0,,0.0
+technology-temporal,technology,evaluation,temporal,fixed,ok,fixed,39,,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,263.142,,263.624,False,False,[],,68.55,,68.55
+technology-conflict,technology,evaluation,conflict,without_relevance,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,417.639,,417.679,False,False,[],,0.0,,
+technology-conflict,technology,evaluation,conflict,without_deduplication,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,357.344,,357.376,False,False,[],,0.0,,
+technology-conflict,technology,evaluation,conflict,without_compression,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,447.278,,447.366,False,False,[],,0.0,,
+technology-conflict,technology,evaluation,conflict,without_fusion,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,499.532,,499.597,False,False,[],,0.0,,
+technology-conflict,technology,evaluation,conflict,without_budgeting,ok,conservative,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,475.091,,475.12,False,False,[],,0.0,,
+technology-conflict,technology,evaluation,conflict,raw,ok,raw,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.327,,0.417,False,False,[],,0.0,,
+technology-conflict,technology,evaluation,conflict,text_only,ok,fixed,36,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,479.692,,479.76,False,False,[],,12.2,,
+technology-conflict,technology,evaluation,conflict,text_image,ok,fixed,36,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,469.33,,469.413,False,False,[],,12.2,,
+technology-conflict,technology,evaluation,conflict,fixed,ok,fixed,36,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,502.718,,503.012,False,False,[],,12.2,,
+technology-conflict,technology,evaluation,conflict,adaptive,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,437.41,,437.476,False,False,[],,0.0,,
+environment-three_modalities,environment,evaluation,three_modalities,without_deduplication,ok,conservative,80,611,,,0.625,1.0,5,5,,,True,1,2,2548,,102,34,True,,1711.742,,1712.202,False,False,[],,45.95,,66.67
+environment-three_modalities,environment,evaluation,three_modalities,without_compression,ok,conservative,80,611,,,0.625,1.0,5,5,,,True,1,2,8825,,102,34,True,,1309.499,,1309.76,False,False,[],,45.95,,66.67
+environment-three_modalities,environment,evaluation,three_modalities,without_fusion,ok,conservative,80,611,,,0.625,1.0,5,5,,,True,1,2,2548,,102,34,True,,575.128,,575.311,False,False,[],,45.95,,66.67
+environment-three_modalities,environment,evaluation,three_modalities,without_budgeting,ok,conservative,80,,,,0.625,1.0,5,5,,,True,1,2,2548,,102,34,True,,582.009,,582.172,False,False,[],,45.95,,66.67
+environment-three_modalities,environment,evaluation,three_modalities,raw,ok,raw,148,,,,0.5,1.0,5,5,,,,2,2,16342,,102,102,True,,0.5,,0.741,False,False,[],,0.0,,0.0
+environment-three_modalities,environment,evaluation,three_modalities,text_only,ok,fixed,141,,,,0.5555555555555556,1.0,5,5,,,,2,2,16342,,102,102,True,,188.712,,188.96,False,False,[],,4.73,,0.0
+environment-three_modalities,environment,evaluation,three_modalities,text_image,ok,fixed,141,,,,0.625,1.0,5,5,,,,1,2,2548,,102,102,True,,463.121,,463.394,False,False,[],,4.73,,0.0
+environment-three_modalities,environment,evaluation,three_modalities,fixed,ok,fixed,73,,,,0.7142857142857143,1.0,5,5,,,True,1,2,2548,,102,34,True,,1145.577,,1146.103,False,False,[],,50.68,,66.67
+environment-three_modalities,environment,evaluation,three_modalities,adaptive,ok,conservative,80,611,,,0.625,1.0,5,5,,,True,1,2,2548,,102,34,True,,1209.706,,1210.013,False,False,[],,45.95,,66.67
+environment-three_modalities,environment,evaluation,three_modalities,without_relevance,ok,conservative,80,931,,,0.5555555555555556,1.0,5,5,,,True,2,2,4806,,102,34,True,,680.827,,680.991,False,False,[],,45.95,,66.67
+environment-ambiguous,environment,evaluation,ambiguous,without_compression,ok,conservative,24,191,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,209.195,,209.223,False,False,[],,0.0,,
+environment-ambiguous,environment,evaluation,ambiguous,without_fusion,ok,conservative,24,191,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,218.843,,218.894,False,False,[],,0.0,,
+environment-ambiguous,environment,evaluation,ambiguous,without_budgeting,ok,conservative,24,,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,251.994,,252.026,False,False,[],,0.0,,
+environment-ambiguous,environment,evaluation,ambiguous,raw,ok,raw,24,,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,0.226,,0.275,False,False,[],,0.0,,
+environment-ambiguous,environment,evaluation,ambiguous,text_only,ok,fixed,12,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,236.524,,236.558,False,False,[],,50.0,,
+environment-ambiguous,environment,evaluation,ambiguous,text_image,ok,fixed,12,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,221.255,,221.299,False,False,[],,50.0,,
+environment-ambiguous,environment,evaluation,ambiguous,fixed,ok,fixed,12,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,148.558,,148.585,False,False,[],,50.0,,
+environment-ambiguous,environment,evaluation,ambiguous,adaptive,ok,conservative,24,191,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,201.745,,201.772,False,False,[],,0.0,,
+environment-ambiguous,environment,evaluation,ambiguous,without_relevance,ok,conservative,24,191,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,184.393,,184.433,False,False,[],,0.0,,
+environment-ambiguous,environment,evaluation,ambiguous,without_deduplication,ok,conservative,24,191,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,188.983,,189.022,False,False,[],,0.0,,
+education-near_duplicate,education,development,near_duplicate,without_fusion,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,133.045,,133.065,False,False,[],,0.0,,
+education-near_duplicate,education,development,near_duplicate,without_budgeting,ok,conservative,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,109.017,,109.036,False,False,[],,0.0,,
+education-near_duplicate,education,development,near_duplicate,raw,ok,raw,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.143,,0.176,False,False,[],,0.0,,
+education-near_duplicate,education,development,near_duplicate,text_only,ok,fixed,29,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,114.86,,114.88,False,False,[],,29.27,,
+education-near_duplicate,education,development,near_duplicate,text_image,ok,fixed,29,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,114.692,,114.714,False,False,[],,29.27,,
+education-near_duplicate,education,development,near_duplicate,fixed,ok,fixed,29,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,109.652,,109.682,False,False,[],,29.27,,
+education-near_duplicate,education,development,near_duplicate,adaptive,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,135.177,,135.203,False,False,[],,0.0,,
+education-near_duplicate,education,development,near_duplicate,without_relevance,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,220.806,,220.844,False,False,[],,0.0,,
+education-near_duplicate,education,development,near_duplicate,without_deduplication,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,221.962,,222.023,False,False,[],,0.0,,
+education-near_duplicate,education,development,near_duplicate,without_compression,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,207.612,,207.648,False,False,[],,0.0,,
+technology-three_modalities,technology,evaluation,three_modalities,without_budgeting,ok,conservative,75,,,,0.625,1.0,5,5,,,True,1,2,2380,,102,34,True,,747.649,,748.072,False,False,[],,47.55,,66.67
+technology-three_modalities,technology,evaluation,three_modalities,raw,ok,raw,143,,,,0.5,1.0,5,5,,,,2,2,16158,,102,102,True,,0.671,,0.996,False,False,[],,0.0,,0.0
+technology-three_modalities,technology,evaluation,three_modalities,text_only,ok,fixed,136,,,,0.5555555555555556,1.0,5,5,,,,2,2,16158,,102,102,True,,244.397,,244.866,False,False,[],,4.9,,0.0
+technology-three_modalities,technology,evaluation,three_modalities,text_image,ok,fixed,136,,,,0.625,1.0,5,5,,,,1,2,2380,,102,102,True,,565.494,,565.976,False,False,[],,4.9,,0.0
+technology-three_modalities,technology,evaluation,three_modalities,fixed,ok,fixed,68,,,,0.7142857142857143,1.0,5,5,,,True,1,2,2380,,102,34,True,,774.967,,775.179,False,False,[],,52.45,,66.67
+technology-three_modalities,technology,evaluation,three_modalities,adaptive,ok,conservative,75,602,,,0.625,1.0,5,5,,,True,1,2,2380,,102,34,True,,941.75,,942.203,False,False,[],,47.55,,66.67
+technology-three_modalities,technology,evaluation,three_modalities,without_relevance,ok,conservative,75,922,,,0.5555555555555556,1.0,5,5,,,True,2,2,4638,,102,34,True,,1412.713,,1413.381,False,False,[],,47.55,,66.67
+technology-three_modalities,technology,evaluation,three_modalities,without_deduplication,ok,conservative,75,602,,,0.625,1.0,5,5,,,True,1,2,2380,,102,34,True,,1532.145,,1532.559,False,False,[],,47.55,,66.67
+technology-three_modalities,technology,evaluation,three_modalities,without_compression,ok,conservative,75,602,,,0.625,1.0,5,5,,,True,1,2,8641,,102,34,True,,1076.266,,1076.794,False,False,[],,47.55,,66.67
+technology-three_modalities,technology,evaluation,three_modalities,without_fusion,ok,conservative,75,602,,,0.625,1.0,5,5,,,True,1,2,2380,,102,34,True,,1186.781,,1187.424,False,False,[],,47.55,,66.67
+finance-near_duplicate,finance,development,near_duplicate,raw,ok,raw,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.18,,0.225,False,False,[],,0.0,,
+finance-near_duplicate,finance,development,near_duplicate,text_only,ok,fixed,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,423.274,,423.324,False,False,[],,0.0,,
+finance-near_duplicate,finance,development,near_duplicate,text_image,ok,fixed,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,403.175,,403.221,False,False,[],,0.0,,
+finance-near_duplicate,finance,development,near_duplicate,fixed,ok,fixed,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,443.948,,443.994,False,False,[],,0.0,,
+finance-near_duplicate,finance,development,near_duplicate,adaptive,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,382.876,,382.92,False,False,[],,0.0,,
+finance-near_duplicate,finance,development,near_duplicate,without_relevance,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,310.98,,311.021,False,False,[],,0.0,,
+finance-near_duplicate,finance,development,near_duplicate,without_deduplication,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,296.567,,296.618,False,False,[],,0.0,,
+finance-near_duplicate,finance,development,near_duplicate,without_compression,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,292.751,,292.797,False,False,[],,0.0,,
+finance-near_duplicate,finance,development,near_duplicate,without_fusion,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,394.262,,394.309,False,False,[],,0.0,,
+finance-near_duplicate,finance,development,near_duplicate,without_budgeting,ok,conservative,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,318.081,,318.121,False,False,[],,0.0,,
+healthcare-factual,healthcare,evaluation,factual,text_only,ok,fixed,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,286.459,,286.502,False,False,[],,17.07,,
+healthcare-factual,healthcare,evaluation,factual,text_image,ok,fixed,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,349.532,,349.593,False,False,[],,17.07,,
+healthcare-factual,healthcare,evaluation,factual,fixed,ok,fixed,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,279.258,,279.293,False,False,[],,17.07,,
+healthcare-factual,healthcare,evaluation,factual,adaptive,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,282.002,,282.04,False,False,[],,17.07,,
+healthcare-factual,healthcare,evaluation,factual,without_relevance,ok,balanced,41,210,,,0.25,1.0,1,1,,,,0,0,0,,0,0,True,,262.304,,262.342,False,False,[],,0.0,,
+healthcare-factual,healthcare,evaluation,factual,without_deduplication,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,289.061,,289.124,False,False,[],,17.07,,
+healthcare-factual,healthcare,evaluation,factual,without_compression,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,338.671,,338.72,False,False,[],,17.07,,
+healthcare-factual,healthcare,evaluation,factual,without_fusion,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,293.137,,293.267,False,False,[],,17.07,,
+healthcare-factual,healthcare,evaluation,factual,without_budgeting,ok,balanced,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,300.999,,301.044,False,False,[],,17.07,,
+healthcare-factual,healthcare,evaluation,factual,raw,ok,raw,41,,,,0.25,1.0,1,1,,,,0,0,0,,0,0,True,,0.205,,0.261,False,False,[],,0.0,,
+education-three_modalities,education,evaluation,three_modalities,text_image,ok,fixed,137,,,,0.625,1.0,5,5,,,,1,2,2884,,103,103,True,,732.569,,732.986,False,False,[],,4.86,,0.0
+education-three_modalities,education,evaluation,three_modalities,fixed,ok,fixed,69,,,,0.7142857142857143,1.0,5,5,,,True,1,2,2884,,103,35,True,,788.369,,788.693,False,False,[],,52.08,,66.02
+education-three_modalities,education,evaluation,three_modalities,adaptive,ok,conservative,76,603,,,0.625,1.0,5,5,,,True,1,2,2884,,103,35,True,,734.844,,735.297,False,False,[],,47.22,,66.02
+education-three_modalities,education,evaluation,three_modalities,without_relevance,ok,conservative,76,923,,,0.5555555555555556,1.0,5,5,,,True,2,2,5142,,103,35,True,,899.087,,899.506,False,False,[],,47.22,,66.02
+education-three_modalities,education,evaluation,three_modalities,without_deduplication,ok,conservative,76,603,,,0.625,1.0,5,5,,,True,1,2,2884,,103,35,True,,887.915,,888.299,False,False,[],,47.22,,66.02
+education-three_modalities,education,evaluation,three_modalities,without_compression,ok,conservative,76,603,,,0.625,1.0,5,5,,,True,1,2,9815,,103,35,True,,655.873,,656.312,False,False,[],,47.22,,66.02
+education-three_modalities,education,evaluation,three_modalities,without_fusion,ok,conservative,76,603,,,0.625,1.0,5,5,,,True,1,2,2884,,103,35,True,,754.547,,754.775,False,False,[],,47.22,,66.02
+education-three_modalities,education,evaluation,three_modalities,without_budgeting,ok,conservative,76,,,,0.625,1.0,5,5,,,True,1,2,2884,,103,35,True,,743.199,,743.617,False,False,[],,47.22,,66.02
+education-three_modalities,education,evaluation,three_modalities,raw,ok,raw,144,,,,0.5,1.0,5,5,,,,2,2,17332,,103,103,True,,0.836,,1.224,False,False,[],,0.0,,0.0
+education-three_modalities,education,evaluation,three_modalities,text_only,ok,fixed,137,,,,0.5555555555555556,1.0,5,5,,,,2,2,17332,,103,103,True,,232.906,,233.378,False,False,[],,4.86,,0.0
+healthcare-near_duplicate,healthcare,development,near_duplicate,fixed,ok,fixed,29,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,199.607,,199.648,False,False,[],,29.27,,
+healthcare-near_duplicate,healthcare,development,near_duplicate,adaptive,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,223.132,,223.167,False,False,[],,0.0,,
+healthcare-near_duplicate,healthcare,development,near_duplicate,without_relevance,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,213.475,,213.519,False,False,[],,0.0,,
+healthcare-near_duplicate,healthcare,development,near_duplicate,without_deduplication,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,216.226,,216.254,False,False,[],,0.0,,
+healthcare-near_duplicate,healthcare,development,near_duplicate,without_compression,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,193.186,,193.286,False,False,[],,0.0,,
+healthcare-near_duplicate,healthcare,development,near_duplicate,without_fusion,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,215.068,,215.098,False,False,[],,0.0,,
+healthcare-near_duplicate,healthcare,development,near_duplicate,without_budgeting,ok,conservative,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,199.484,,199.528,False,False,[],,0.0,,
+healthcare-near_duplicate,healthcare,development,near_duplicate,raw,ok,raw,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.238,,0.305,False,False,[],,0.0,,
+healthcare-near_duplicate,healthcare,development,near_duplicate,text_only,ok,fixed,29,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,217.511,,217.548,False,False,[],,29.27,,
+healthcare-near_duplicate,healthcare,development,near_duplicate,text_image,ok,fixed,29,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,189.869,,189.898,False,False,[],,29.27,,
+education-text_image,education,evaluation,text_image,adaptive,ok,conservative,41,543,,,0.4,1.0,2,2,,,,1,2,2884,,0,0,True,,542.319,,542.377,False,False,[],,0.0,,
+education-text_image,education,evaluation,text_image,without_relevance,ok,conservative,41,863,,,0.3333333333333333,1.0,2,2,,,,2,2,5142,,0,0,True,,565.595,,565.633,False,False,[],,0.0,,
+education-text_image,education,evaluation,text_image,without_deduplication,ok,conservative,41,543,,,0.4,1.0,2,2,,,,1,2,2884,,0,0,True,,655.747,,655.815,False,False,[],,0.0,,
+education-text_image,education,evaluation,text_image,without_compression,ok,conservative,41,543,,,0.4,1.0,2,2,,,,1,2,9815,,0,0,True,,651.501,,651.558,False,False,[],,0.0,,
+education-text_image,education,evaluation,text_image,without_fusion,ok,conservative,41,543,,,0.4,1.0,2,2,,,,1,2,2884,,0,0,True,,893.085,,893.133,False,False,[],,0.0,,
+education-text_image,education,evaluation,text_image,without_budgeting,ok,conservative,41,,,,0.4,1.0,2,2,,,,1,2,2884,,0,0,True,,1078.771,,1078.824,False,False,[],,0.0,,
+education-text_image,education,evaluation,text_image,raw,ok,raw,41,,,,0.3333333333333333,1.0,2,2,,,,2,2,17332,,0,0,True,,0.643,,0.711,False,False,[],,0.0,,
+education-text_image,education,evaluation,text_image,text_only,ok,fixed,34,,,,0.4,1.0,2,2,,,,2,2,17332,,0,0,True,,378.928,,378.978,False,False,[],,17.07,,
+education-text_image,education,evaluation,text_image,text_image,ok,fixed,34,,,,0.5,1.0,2,2,,,,1,2,2884,,0,0,True,,998.797,,998.845,False,False,[],,17.07,,
+education-text_image,education,evaluation,text_image,fixed,ok,fixed,34,,,,0.5,1.0,2,2,,,,1,2,2884,,0,0,True,,1066.966,,1067.025,False,False,[],,17.07,,
+environment-summary,environment,development,summary,without_relevance,ok,balanced,46,222,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,438.455,,438.497,False,False,[],,0.0,,
+environment-summary,environment,development,summary,without_deduplication,ok,balanced,39,214,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,470.592,,470.653,False,False,[],,15.22,,
+environment-summary,environment,development,summary,without_compression,ok,balanced,39,214,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,423.709,,423.748,False,False,[],,15.22,,
+environment-summary,environment,development,summary,without_fusion,ok,balanced,39,214,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,411.786,,411.825,False,False,[],,15.22,,
+environment-summary,environment,development,summary,without_budgeting,ok,balanced,39,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,392.649,,392.776,False,False,[],,15.22,,
+environment-summary,environment,development,summary,raw,ok,raw,46,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,1.253,,1.307,False,False,[],,0.0,,
+environment-summary,environment,development,summary,text_only,ok,fixed,39,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,390.199,,390.254,False,False,[],,15.22,,
+environment-summary,environment,development,summary,text_image,ok,fixed,39,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,464.62,,464.655,False,False,[],,15.22,,
+environment-summary,environment,development,summary,fixed,ok,fixed,39,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,343.699,,343.738,False,False,[],,15.22,,
+environment-summary,environment,development,summary,adaptive,ok,balanced,39,214,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,352.08,,352.12,False,False,[],,15.22,,
+finance-aggregation,finance,evaluation,aggregation,without_deduplication,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,233.873,,234.548,False,False,[],,72.36,,72.36
+finance-aggregation,finance,evaluation,aggregation,without_compression,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,249.241,,249.694,False,False,[],,72.36,,72.36
+finance-aggregation,finance,evaluation,aggregation,without_fusion,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,259.448,,259.925,False,False,[],,72.36,,72.36
+finance-aggregation,finance,evaluation,aggregation,without_budgeting,ok,conservative,34,,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,215.107,,215.551,False,False,[],,72.36,,72.36
+finance-aggregation,finance,evaluation,aggregation,raw,ok,raw,123,,,,0.6,1.0,3,3,,,,0,0,0,,123,123,True,,0.525,,1.166,False,False,[],,0.0,,0.0
+finance-aggregation,finance,evaluation,aggregation,text_only,ok,fixed,123,,,,0.6,1.0,3,3,,,,0,0,0,,123,123,True,,0.528,,1.057,False,False,[],,0.0,,0.0
+finance-aggregation,finance,evaluation,aggregation,text_image,ok,fixed,123,,,,0.6,1.0,3,3,,,,0,0,0,,123,123,True,,0.578,,1.075,False,False,[],,0.0,,0.0
+finance-aggregation,finance,evaluation,aggregation,fixed,ok,fixed,34,,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,232.628,,233.04,False,False,[],,72.36,,72.36
+finance-aggregation,finance,evaluation,aggregation,adaptive,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,290.458,,290.883,False,False,[],,72.36,,72.36
+finance-aggregation,finance,evaluation,aggregation,without_relevance,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,248.219,,248.663,False,False,[],,72.36,,72.36
+technology-near_duplicate,technology,development,near_duplicate,without_compression,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,251.18,,251.206,False,False,[],,0.0,,
+technology-near_duplicate,technology,development,near_duplicate,without_fusion,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,253.48,,253.52,False,False,[],,0.0,,
+technology-near_duplicate,technology,development,near_duplicate,without_budgeting,ok,conservative,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,190.478,,190.505,False,False,[],,0.0,,
+technology-near_duplicate,technology,development,near_duplicate,raw,ok,raw,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.171,,0.212,False,False,[],,0.0,,
+technology-near_duplicate,technology,development,near_duplicate,text_only,ok,fixed,36,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,184.513,,184.551,False,False,[],,12.2,,
+technology-near_duplicate,technology,development,near_duplicate,text_image,ok,fixed,36,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,177.62,,177.669,False,False,[],,12.2,,
+technology-near_duplicate,technology,development,near_duplicate,fixed,ok,fixed,36,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,179.451,,179.484,False,False,[],,12.2,,
+technology-near_duplicate,technology,development,near_duplicate,adaptive,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,182.634,,182.668,False,False,[],,0.0,,
+technology-near_duplicate,technology,development,near_duplicate,without_relevance,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,184.189,,184.225,False,False,[],,0.0,,
+technology-near_duplicate,technology,development,near_duplicate,without_deduplication,ok,conservative,41,212,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,190.272,,190.301,False,False,[],,0.0,,
+environment-visual,environment,development,visual,without_fusion,ok,conservative,0,484,,,1.0,1.0,1,1,,,,1,2,2548,,0,0,True,,261.203,,261.262,False,False,[],,,,
+environment-visual,environment,development,visual,without_budgeting,ok,conservative,0,,,,1.0,1.0,1,1,,,,1,2,2548,,0,0,True,,266.588,,266.633,False,False,[],,,,
+environment-visual,environment,development,visual,raw,ok,raw,0,,,,0.5,1.0,1,1,,,,2,2,16342,,0,0,True,,0.466,,0.523,False,False,[],,,,
+environment-visual,environment,development,visual,text_only,ok,fixed,0,,,,0.5,1.0,1,1,,,,2,2,16342,,0,0,True,,0.413,,0.454,False,False,[],,,,
+environment-visual,environment,development,visual,text_image,ok,fixed,0,,,,1.0,1.0,1,1,,,,1,2,2548,,0,0,True,,313.299,,313.365,False,False,[],,,,
+environment-visual,environment,development,visual,fixed,ok,fixed,0,,,,1.0,1.0,1,1,,,,1,2,2548,,0,0,True,,286.549,,286.589,False,False,[],,,,
+environment-visual,environment,development,visual,adaptive,ok,conservative,0,484,,,1.0,1.0,1,1,,,,1,2,2548,,0,0,True,,245.86,,245.91,False,False,[],,,,
+environment-visual,environment,development,visual,without_relevance,ok,conservative,0,804,,,0.5,1.0,1,1,,,,2,2,4806,,0,0,True,,303.801,,303.852,False,False,[],,,,
+environment-visual,environment,development,visual,without_deduplication,ok,conservative,0,484,,,1.0,1.0,1,1,,,,1,2,2548,,0,0,True,,457.171,,457.237,False,False,[],,,,
+environment-visual,environment,development,visual,without_compression,ok,conservative,0,484,,,1.0,1.0,1,1,,,,1,2,8825,,0,0,True,,387.671,,388.224,False,False,[],,,,
+finance-temporal,finance,evaluation,temporal,without_budgeting,ok,conservative,39,,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,341.969,,342.339,False,False,['required modality text'],,68.55,,68.55
+finance-temporal,finance,evaluation,temporal,raw,ok,raw,124,,,,1.0,1.0,4,4,,,,0,0,0,,124,124,True,,0.764,,1.283,False,False,[],,0.0,,0.0
+finance-temporal,finance,evaluation,temporal,text_only,ok,fixed,124,,,,1.0,1.0,4,4,,,,0,0,0,,124,124,True,,0.689,,1.045,False,False,[],,0.0,,0.0
+finance-temporal,finance,evaluation,temporal,text_image,ok,fixed,124,,,,1.0,1.0,4,4,,,,0,0,0,,124,124,True,,1.095,,1.902,False,False,[],,0.0,,0.0
+finance-temporal,finance,evaluation,temporal,fixed,ok,fixed,39,,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,330.06,,330.393,False,False,[],,68.55,,68.55
+finance-temporal,finance,evaluation,temporal,adaptive,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,323.491,,323.962,False,False,['required modality text'],,68.55,,68.55
+finance-temporal,finance,evaluation,temporal,without_relevance,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,321.309,,321.796,False,False,['required modality text'],,68.55,,68.55
+finance-temporal,finance,evaluation,temporal,without_deduplication,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,321.659,,322.122,False,False,['required modality text'],,68.55,,68.55
+finance-temporal,finance,evaluation,temporal,without_compression,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,318.376,,318.766,False,False,['required modality text'],,68.55,,68.55
+finance-temporal,finance,evaluation,temporal,without_fusion,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,323.225,,323.557,False,False,['required modality text'],,68.55,,68.55
+education-text_table,education,development,text_table,raw,ok,raw,144,,,,0.5,1.0,4,4,,,,0,0,0,,103,103,True,,0.575,,1.277,False,False,[],,0.0,,0.0
+education-text_table,education,development,text_table,text_only,ok,fixed,137,,,,0.5714285714285714,1.0,4,4,,,,0,0,0,,103,103,True,,408.168,,408.866,False,False,[],,4.86,,0.0
+education-text_table,education,development,text_table,text_image,ok,fixed,137,,,,0.5714285714285714,1.0,4,4,,,,0,0,0,,103,103,True,,420.163,,420.776,False,False,[],,4.86,,0.0
+education-text_table,education,development,text_table,fixed,ok,fixed,69,,,,0.6666666666666666,1.0,4,4,,,True,0,0,0,,103,35,True,,701.242,,701.577,False,False,[],,52.08,,66.02
+education-text_table,education,development,text_table,adaptive,ok,conservative,76,271,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,103,35,True,,786.184,,786.643,False,False,[],,47.22,,66.02
+education-text_table,education,development,text_table,without_relevance,ok,conservative,76,271,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,103,35,True,,861.849,,862.387,False,False,[],,47.22,,66.02
+education-text_table,education,development,text_table,without_deduplication,ok,conservative,76,271,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,103,35,True,,767.023,,767.481,False,False,[],,47.22,,66.02
+education-text_table,education,development,text_table,without_compression,ok,conservative,76,271,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,103,35,True,,689.932,,690.286,False,False,[],,47.22,,66.02
+education-text_table,education,development,text_table,without_fusion,ok,conservative,76,271,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,103,35,True,,748.312,,749.251,False,False,[],,47.22,,66.02
+education-text_table,education,development,text_table,without_budgeting,ok,conservative,76,,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,103,35,True,,946.102,,946.471,False,False,[],,47.22,,66.02
+finance-ambiguous,finance,evaluation,ambiguous,text_only,ok,fixed,11,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,196.676,,196.702,False,False,[],,52.17,,
+finance-ambiguous,finance,evaluation,ambiguous,text_image,ok,fixed,11,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,200.918,,200.956,False,False,[],,52.17,,
+finance-ambiguous,finance,evaluation,ambiguous,fixed,ok,fixed,11,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,195.344,,195.405,False,False,[],,52.17,,
+finance-ambiguous,finance,evaluation,ambiguous,adaptive,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,245.465,,245.502,False,False,[],,0.0,,
+finance-ambiguous,finance,evaluation,ambiguous,without_relevance,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,237.371,,237.416,False,False,[],,0.0,,
+finance-ambiguous,finance,evaluation,ambiguous,without_deduplication,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,228.643,,228.703,False,False,[],,0.0,,
+finance-ambiguous,finance,evaluation,ambiguous,without_compression,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,225.467,,225.497,False,False,[],,0.0,,
+finance-ambiguous,finance,evaluation,ambiguous,without_fusion,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,173.91,,173.952,False,False,[],,0.0,,
+finance-ambiguous,finance,evaluation,ambiguous,without_budgeting,ok,conservative,23,,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,222.87,,222.898,False,False,[],,0.0,,
+finance-ambiguous,finance,evaluation,ambiguous,raw,ok,raw,23,,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,0.185,,0.236,False,False,[],,0.0,,
+environment-strict_budget,environment,evaluation,strict_budget,text_image,ok,fixed,102,,,,0.75,1.0,3,3,,,,0,0,0,,102,102,False,,0.312,,0.622,False,False,[],,0.0,,0.0
+environment-strict_budget,environment,evaluation,strict_budget,fixed,ok,fixed,0,,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,152.858,,153.078,False,False,[],,100.0,,100.0
+environment-strict_budget,environment,evaluation,strict_budget,adaptive,ok,conservative,0,172,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,130.299,,130.446,False,False,"['required modality table', 'unavailable or incomplete aggregate alder_ledger']",,100.0,,100.0
+environment-strict_budget,environment,evaluation,strict_budget,without_relevance,ok,conservative,0,172,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,127.984,,128.151,False,False,"['required modality table', 'unavailable or incomplete aggregate alder_ledger']",,100.0,,100.0
+environment-strict_budget,environment,evaluation,strict_budget,without_deduplication,ok,conservative,0,172,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,134.741,,134.886,False,False,"['required modality table', 'unavailable or incomplete aggregate alder_ledger']",,100.0,,100.0
+environment-strict_budget,environment,evaluation,strict_budget,without_compression,ok,conservative,0,172,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,158.148,,158.405,False,False,"['required modality table', 'unavailable or incomplete aggregate alder_ledger']",,100.0,,100.0
+environment-strict_budget,environment,evaluation,strict_budget,without_fusion,ok,conservative,0,172,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,163.673,,163.939,False,False,"['required modality table', 'unavailable or incomplete aggregate alder_ledger']",,100.0,,100.0
+environment-strict_budget,environment,evaluation,strict_budget,without_budgeting,ok,conservative,0,,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,174.715,,174.959,False,False,"['required modality table', 'unavailable or incomplete aggregate alder_ledger']",,100.0,,100.0
+environment-strict_budget,environment,evaluation,strict_budget,raw,ok,raw,102,,,,0.75,1.0,3,3,,,,0,0,0,,102,102,False,,0.332,,0.684,False,False,[],,0.0,,0.0
+environment-strict_budget,environment,evaluation,strict_budget,text_only,ok,fixed,102,,,,0.75,1.0,3,3,,,,0,0,0,,102,102,False,,0.318,,0.494,False,False,[],,0.0,,0.0
+technology-ambiguous,technology,evaluation,ambiguous,fixed,ok,fixed,11,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,192.242,,192.279,False,False,[],,52.17,,
+technology-ambiguous,technology,evaluation,ambiguous,adaptive,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,156.295,,156.335,False,False,[],,0.0,,
+technology-ambiguous,technology,evaluation,ambiguous,without_relevance,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,173.784,,173.817,False,False,[],,0.0,,
+technology-ambiguous,technology,evaluation,ambiguous,without_deduplication,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,165.303,,165.354,False,False,[],,0.0,,
+technology-ambiguous,technology,evaluation,ambiguous,without_compression,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,191.547,,191.595,False,False,[],,0.0,,
+technology-ambiguous,technology,evaluation,ambiguous,without_fusion,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,166.929,,166.962,False,False,[],,0.0,,
+technology-ambiguous,technology,evaluation,ambiguous,without_budgeting,ok,conservative,23,,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,188.696,,188.738,False,False,[],,0.0,,
+technology-ambiguous,technology,evaluation,ambiguous,raw,ok,raw,23,,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,0.256,,0.324,False,False,[],,0.0,,
+technology-ambiguous,technology,evaluation,ambiguous,text_only,ok,fixed,11,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,188.712,,188.751,False,False,[],,52.17,,
+technology-ambiguous,technology,evaluation,ambiguous,text_image,ok,fixed,11,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,139.847,,139.88,False,False,[],,52.17,,
+healthcare-text_table,healthcare,development,text_table,adaptive,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,867.534,,868.054,False,False,[],,47.55,,66.67
+healthcare-text_table,healthcare,development,text_table,without_relevance,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,892.283,,892.86,False,False,[],,47.55,,66.67
+healthcare-text_table,healthcare,development,text_table,without_deduplication,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,719.369,,719.906,False,False,[],,47.55,,66.67
+healthcare-text_table,healthcare,development,text_table,without_compression,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,787.762,,788.183,False,False,[],,47.55,,66.67
+healthcare-text_table,healthcare,development,text_table,without_fusion,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,547.559,,548.086,False,False,[],,47.55,,66.67
+healthcare-text_table,healthcare,development,text_table,without_budgeting,ok,conservative,75,,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,488.891,,489.301,False,False,[],,47.55,,66.67
+healthcare-text_table,healthcare,development,text_table,raw,ok,raw,143,,,,0.5,1.0,4,4,,,,0,0,0,,102,102,True,,0.563,,1.006,False,False,[],,0.0,,0.0
+healthcare-text_table,healthcare,development,text_table,text_only,ok,fixed,136,,,,0.5714285714285714,1.0,4,4,,,,0,0,0,,102,102,True,,264.519,,264.98,False,False,[],,4.9,,0.0
+healthcare-text_table,healthcare,development,text_table,text_image,ok,fixed,136,,,,0.5714285714285714,1.0,4,4,,,,0,0,0,,102,102,True,,286.527,,287.088,False,False,[],,4.9,,0.0
+healthcare-text_table,healthcare,development,text_table,fixed,ok,fixed,68,,,,0.6666666666666666,1.0,4,4,,,True,0,0,0,,102,34,True,,477.813,,478.057,False,False,[],,52.45,,66.67
+education-factual,education,evaluation,factual,without_relevance,ok,balanced,41,210,,,0.25,1.0,1,1,,,,0,0,0,,0,0,True,,249.456,,249.503,False,False,[],,0.0,,
+education-factual,education,evaluation,factual,without_deduplication,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,279.691,,279.736,False,False,[],,17.07,,
+education-factual,education,evaluation,factual,without_compression,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,330.442,,330.486,False,False,[],,17.07,,
+education-factual,education,evaluation,factual,without_fusion,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,243.769,,243.807,False,False,[],,17.07,,
+education-factual,education,evaluation,factual,without_budgeting,ok,balanced,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,234.588,,234.637,False,False,[],,17.07,,
+education-factual,education,evaluation,factual,raw,ok,raw,41,,,,0.25,1.0,1,1,,,,0,0,0,,0,0,True,,0.192,,0.244,False,False,[],,0.0,,
+education-factual,education,evaluation,factual,text_only,ok,fixed,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,262.864,,262.932,False,False,[],,17.07,,
+education-factual,education,evaluation,factual,text_image,ok,fixed,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,237.553,,237.592,False,False,[],,17.07,,
+education-factual,education,evaluation,factual,fixed,ok,fixed,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,230.842,,230.884,False,False,[],,17.07,,
+education-factual,education,evaluation,factual,adaptive,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,242.136,,242.181,False,False,[],,17.07,,
+finance-factual,finance,evaluation,factual,without_deduplication,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,331.855,,331.907,False,False,[],,17.07,,
+finance-factual,finance,evaluation,factual,without_compression,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,259.929,,259.971,False,False,[],,17.07,,
+finance-factual,finance,evaluation,factual,without_fusion,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,252.795,,252.84,False,False,[],,17.07,,
+finance-factual,finance,evaluation,factual,without_budgeting,ok,balanced,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,273.138,,273.19,False,False,[],,17.07,,
+finance-factual,finance,evaluation,factual,raw,ok,raw,41,,,,0.25,1.0,1,1,,,,0,0,0,,0,0,True,,0.189,,0.237,False,False,[],,0.0,,
+finance-factual,finance,evaluation,factual,text_only,ok,fixed,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,273.883,,273.958,False,False,[],,17.07,,
+finance-factual,finance,evaluation,factual,text_image,ok,fixed,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,250.117,,250.153,False,False,[],,17.07,,
+finance-factual,finance,evaluation,factual,fixed,ok,fixed,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,293.12,,293.165,False,False,[],,17.07,,
+finance-factual,finance,evaluation,factual,adaptive,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,265.435,,265.47,False,False,[],,17.07,,
+finance-factual,finance,evaluation,factual,without_relevance,ok,balanced,41,210,,,0.25,1.0,1,1,,,,0,0,0,,0,0,True,,236.978,,237.021,False,False,[],,0.0,,
+healthcare-conflict,healthcare,evaluation,conflict,without_compression,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,221.111,,221.156,False,False,[],,0.0,,
+healthcare-conflict,healthcare,evaluation,conflict,without_fusion,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,280.216,,280.261,False,False,[],,0.0,,
+healthcare-conflict,healthcare,evaluation,conflict,without_budgeting,ok,conservative,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,277.675,,277.722,False,False,[],,0.0,,
+healthcare-conflict,healthcare,evaluation,conflict,raw,ok,raw,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.177,,0.22,False,False,[],,0.0,,
+healthcare-conflict,healthcare,evaluation,conflict,text_only,ok,fixed,29,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,236.088,,236.128,False,False,[],,29.27,,
+healthcare-conflict,healthcare,evaluation,conflict,text_image,ok,fixed,29,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,263.65,,263.699,False,False,[],,29.27,,
+healthcare-conflict,healthcare,evaluation,conflict,fixed,ok,fixed,29,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,262.114,,262.164,False,False,[],,29.27,,
+healthcare-conflict,healthcare,evaluation,conflict,adaptive,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,270.657,,270.715,False,False,[],,0.0,,
+healthcare-conflict,healthcare,evaluation,conflict,without_relevance,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,237.618,,237.651,False,False,[],,0.0,,
+healthcare-conflict,healthcare,evaluation,conflict,without_deduplication,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,256.594,,256.64,False,False,[],,0.0,,
+education-summary,education,development,summary,without_fusion,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,391.838,,391.886,False,False,[],,17.07,,
+education-summary,education,development,summary,without_budgeting,ok,balanced,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,595.803,,595.854,False,False,[],,17.07,,
+education-summary,education,development,summary,raw,ok,raw,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.205,,0.261,False,False,[],,0.0,,
+education-summary,education,development,summary,text_only,ok,fixed,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,560.321,,560.375,False,False,[],,17.07,,
+education-summary,education,development,summary,text_image,ok,fixed,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,445.262,,445.429,False,False,[],,17.07,,
+education-summary,education,development,summary,fixed,ok,fixed,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,506.386,,506.434,False,False,[],,17.07,,
+education-summary,education,development,summary,adaptive,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,632.55,,632.68,False,False,[],,17.07,,
+education-summary,education,development,summary,without_relevance,ok,balanced,41,216,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,399.016,,399.073,False,False,[],,0.0,,
+education-summary,education,development,summary,without_deduplication,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,355.567,,355.64,False,False,[],,17.07,,
+education-summary,education,development,summary,without_compression,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,460.08,,460.128,False,False,[],,17.07,,
+environment-temporal,environment,evaluation,temporal,without_budgeting,ok,conservative,39,,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,416.066,,416.653,False,False,['required modality text'],,68.55,,68.55
+environment-temporal,environment,evaluation,temporal,raw,ok,raw,124,,,,1.0,1.0,4,4,,,,0,0,0,,124,124,True,,0.585,,1.239,False,False,[],,0.0,,0.0
+environment-temporal,environment,evaluation,temporal,text_only,ok,fixed,124,,,,1.0,1.0,4,4,,,,0,0,0,,124,124,True,,0.667,,1.314,False,False,[],,0.0,,0.0
+environment-temporal,environment,evaluation,temporal,text_image,ok,fixed,124,,,,1.0,1.0,4,4,,,,0,0,0,,124,124,True,,0.724,,1.4,False,False,[],,0.0,,0.0
+environment-temporal,environment,evaluation,temporal,fixed,ok,fixed,39,,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,584.567,,585.165,False,False,[],,68.55,,68.55
+environment-temporal,environment,evaluation,temporal,adaptive,ok,conservative,39,223,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,378.446,,378.874,False,False,['required modality text'],,68.55,,68.55
+environment-temporal,environment,evaluation,temporal,without_relevance,ok,conservative,39,223,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,425.572,,426.142,False,False,['required modality text'],,68.55,,68.55
+environment-temporal,environment,evaluation,temporal,without_deduplication,ok,conservative,39,223,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,457.952,,458.53,False,False,['required modality text'],,68.55,,68.55
+environment-temporal,environment,evaluation,temporal,without_compression,ok,conservative,39,223,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,436.062,,436.454,False,False,['required modality text'],,68.55,,68.55
+environment-temporal,environment,evaluation,temporal,without_fusion,ok,conservative,39,223,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,425.324,,425.838,False,False,['required modality text'],,68.55,,68.55
+technology-text_image,technology,evaluation,text_image,raw,ok,raw,41,,,,0.3333333333333333,1.0,2,2,,,,2,2,16158,,0,0,True,,0.86,,0.942,False,False,[],,0.0,,
+technology-text_image,technology,evaluation,text_image,text_only,ok,fixed,34,,,,0.4,1.0,2,2,,,,2,2,16158,,0,0,True,,525.047,,525.119,False,False,[],,17.07,,
+technology-text_image,technology,evaluation,text_image,text_image,ok,fixed,34,,,,0.5,1.0,2,2,,,,1,2,2380,,0,0,True,,1443.408,,1443.458,False,False,[],,17.07,,
+technology-text_image,technology,evaluation,text_image,fixed,ok,fixed,34,,,,0.5,1.0,2,2,,,,1,2,2380,,0,0,True,,1292.109,,1292.217,False,False,[],,17.07,,
+technology-text_image,technology,evaluation,text_image,adaptive,ok,conservative,34,535,,,0.5,1.0,2,2,,,,1,2,2380,,0,0,True,,1053.474,,1053.557,False,False,[],,17.07,,
+technology-text_image,technology,evaluation,text_image,without_relevance,ok,conservative,41,863,,,0.3333333333333333,1.0,2,2,,,,2,2,4638,,0,0,True,,1026.905,,1026.971,False,False,[],,0.0,,
+technology-text_image,technology,evaluation,text_image,without_deduplication,ok,conservative,34,535,,,0.5,1.0,2,2,,,,1,2,2380,,0,0,True,,1036.231,,1036.291,False,False,[],,17.07,,
+technology-text_image,technology,evaluation,text_image,without_compression,ok,conservative,34,535,,,0.5,1.0,2,2,,,,1,2,8641,,0,0,True,,569.85,,569.902,False,False,[],,17.07,,
+technology-text_image,technology,evaluation,text_image,without_fusion,ok,conservative,34,535,,,0.5,1.0,2,2,,,,1,2,2380,,0,0,True,,720.125,,720.184,False,False,[],,17.07,,
+technology-text_image,technology,evaluation,text_image,without_budgeting,ok,conservative,34,,,,0.5,1.0,2,2,,,,1,2,2380,,0,0,True,,592.003,,592.056,False,False,[],,17.07,,
+education-temporal,education,evaluation,temporal,text_only,ok,fixed,125,,,,1.0,1.0,4,4,,,,0,0,0,,125,125,True,,1.156,,1.695,False,False,[],,0.0,,0.0
+education-temporal,education,evaluation,temporal,text_image,ok,fixed,125,,,,1.0,1.0,4,4,,,,0,0,0,,125,125,True,,0.549,,1.256,False,False,[],,0.0,,0.0
+education-temporal,education,evaluation,temporal,fixed,ok,fixed,42,,,,1.0,1.0,4,4,,,True,0,0,0,,125,42,True,,202.072,,202.497,False,False,[],,66.4,,66.4
+education-temporal,education,evaluation,temporal,adaptive,ok,conservative,42,226,,,1.0,1.0,4,4,,,True,0,0,0,,125,42,True,,206.25,,206.698,False,False,['required modality text'],,66.4,,66.4
+education-temporal,education,evaluation,temporal,without_relevance,ok,conservative,42,226,,,1.0,1.0,4,4,,,True,0,0,0,,125,42,True,,364.434,,365.018,False,False,['required modality text'],,66.4,,66.4
+education-temporal,education,evaluation,temporal,without_deduplication,ok,conservative,42,226,,,1.0,1.0,4,4,,,True,0,0,0,,125,42,True,,301.765,,302.19,False,False,['required modality text'],,66.4,,66.4
+education-temporal,education,evaluation,temporal,without_compression,ok,conservative,42,226,,,1.0,1.0,4,4,,,True,0,0,0,,125,42,True,,264.213,,264.746,False,False,['required modality text'],,66.4,,66.4
+education-temporal,education,evaluation,temporal,without_fusion,ok,conservative,42,226,,,1.0,1.0,4,4,,,True,0,0,0,,125,42,True,,215.629,,216.038,False,False,['required modality text'],,66.4,,66.4
+education-temporal,education,evaluation,temporal,without_budgeting,ok,conservative,42,,,,1.0,1.0,4,4,,,True,0,0,0,,125,42,True,,216.597,,217.004,False,False,['required modality text'],,66.4,,66.4
+education-temporal,education,evaluation,temporal,raw,ok,raw,125,,,,1.0,1.0,4,4,,,,0,0,0,,125,125,True,,0.494,,0.955,False,False,[],,0.0,,0.0
+healthcare-aggregation,healthcare,evaluation,aggregation,text_image,ok,fixed,123,,,,0.6,1.0,3,3,,,,0,0,0,,123,123,True,,0.481,,0.996,False,False,[],,0.0,,0.0
+healthcare-aggregation,healthcare,evaluation,aggregation,fixed,ok,fixed,34,,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,187.479,,187.829,False,False,[],,72.36,,72.36
+healthcare-aggregation,healthcare,evaluation,aggregation,adaptive,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,249.188,,249.577,False,False,[],,72.36,,72.36
+healthcare-aggregation,healthcare,evaluation,aggregation,without_relevance,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,219.015,,219.471,False,False,[],,72.36,,72.36
+healthcare-aggregation,healthcare,evaluation,aggregation,without_deduplication,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,213.707,,214.106,False,False,[],,72.36,,72.36
+healthcare-aggregation,healthcare,evaluation,aggregation,without_compression,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,285.033,,285.479,False,False,[],,72.36,,72.36
+healthcare-aggregation,healthcare,evaluation,aggregation,without_fusion,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,317.889,,318.348,False,False,[],,72.36,,72.36
+healthcare-aggregation,healthcare,evaluation,aggregation,without_budgeting,ok,conservative,34,,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,266.27,,266.697,False,False,[],,72.36,,72.36
+healthcare-aggregation,healthcare,evaluation,aggregation,raw,ok,raw,123,,,,0.6,1.0,3,3,,,,0,0,0,,123,123,True,,0.62,,1.269,False,False,[],,0.0,,0.0
+healthcare-aggregation,healthcare,evaluation,aggregation,text_only,ok,fixed,123,,,,0.6,1.0,3,3,,,,0,0,0,,123,123,True,,0.62,,1.173,False,False,[],,0.0,,0.0
+education-visual,education,development,visual,fixed,ok,fixed,0,,,,1.0,1.0,1,1,,,,1,2,2884,,0,0,True,,468.43,,468.486,False,False,[],,,,
+education-visual,education,development,visual,adaptive,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,2884,,0,0,True,,331.713,,331.765,False,False,[],,,,
+education-visual,education,development,visual,without_relevance,ok,conservative,0,803,,,0.5,1.0,1,1,,,,2,2,5142,,0,0,True,,415.069,,415.12,False,False,[],,,,
+education-visual,education,development,visual,without_deduplication,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,2884,,0,0,True,,322.3,,322.348,False,False,[],,,,
+education-visual,education,development,visual,without_compression,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,9815,,0,0,True,,235.854,,236.229,False,False,[],,,,
+education-visual,education,development,visual,without_fusion,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,2884,,0,0,True,,501.919,,502.042,False,False,[],,,,
+education-visual,education,development,visual,without_budgeting,ok,conservative,0,,,,1.0,1.0,1,1,,,,1,2,2884,,0,0,True,,579.707,,579.848,False,False,[],,,,
+education-visual,education,development,visual,raw,ok,raw,0,,,,0.5,1.0,1,1,,,,2,2,17332,,0,0,True,,1.081,,1.197,False,False,[],,,,
+education-visual,education,development,visual,text_only,ok,fixed,0,,,,0.5,1.0,1,1,,,,2,2,17332,,0,0,True,,0.739,,0.827,False,False,[],,,,
+education-visual,education,development,visual,text_image,ok,fixed,0,,,,1.0,1.0,1,1,,,,1,2,2884,,0,0,True,,773.314,,773.387,False,False,[],,,,
+environment-factual,environment,evaluation,factual,adaptive,ok,balanced,39,208,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,468.219,,468.303,False,False,[],,15.22,,
+environment-factual,environment,evaluation,factual,without_relevance,ok,balanced,46,216,,,0.25,1.0,1,1,,,,0,0,0,,0,0,True,,433.508,,433.558,False,False,[],,0.0,,
+environment-factual,environment,evaluation,factual,without_deduplication,ok,balanced,39,208,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,549.75,,549.789,False,False,[],,15.22,,
+environment-factual,environment,evaluation,factual,without_compression,ok,balanced,39,208,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,710.871,,710.924,False,False,[],,15.22,,
+environment-factual,environment,evaluation,factual,without_fusion,ok,balanced,39,208,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,636.277,,636.345,False,False,[],,15.22,,
+environment-factual,environment,evaluation,factual,without_budgeting,ok,balanced,39,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,629.823,,629.916,False,False,[],,15.22,,
+environment-factual,environment,evaluation,factual,raw,ok,raw,46,,,,0.25,1.0,1,1,,,,0,0,0,,0,0,True,,0.406,,0.51,False,False,[],,0.0,,
+environment-factual,environment,evaluation,factual,text_only,ok,fixed,39,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,705.625,,705.674,False,False,[],,15.22,,
+environment-factual,environment,evaluation,factual,text_image,ok,fixed,39,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,694.547,,694.587,False,False,[],,15.22,,
+environment-factual,environment,evaluation,factual,fixed,ok,fixed,39,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,692.756,,692.808,False,False,[],,15.22,,
+technology-factual,technology,evaluation,factual,without_relevance,ok,balanced,41,210,,,0.25,1.0,1,1,,,,0,0,0,,0,0,True,,780.482,,780.53,False,False,[],,0.0,,
+technology-factual,technology,evaluation,factual,without_deduplication,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,628.813,,628.902,False,False,[],,17.07,,
+technology-factual,technology,evaluation,factual,without_compression,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,611.291,,611.343,False,False,[],,17.07,,
+technology-factual,technology,evaluation,factual,without_fusion,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,785.396,,785.442,False,False,[],,17.07,,
+technology-factual,technology,evaluation,factual,without_budgeting,ok,balanced,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,640.911,,640.966,False,False,[],,17.07,,
+technology-factual,technology,evaluation,factual,raw,ok,raw,41,,,,0.25,1.0,1,1,,,,0,0,0,,0,0,True,,0.398,,0.509,False,False,[],,0.0,,
+technology-factual,technology,evaluation,factual,text_only,ok,fixed,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,633.873,,633.93,False,False,[],,17.07,,
+technology-factual,technology,evaluation,factual,text_image,ok,fixed,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,327.222,,327.266,False,False,[],,17.07,,
+technology-factual,technology,evaluation,factual,fixed,ok,fixed,34,,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,304.204,,304.249,False,False,[],,17.07,,
+technology-factual,technology,evaluation,factual,adaptive,ok,balanced,34,202,,,0.3333333333333333,1.0,1,1,,,,0,0,0,,0,0,True,,305.189,,305.296,False,False,[],,17.07,,
+education-strict_budget,education,evaluation,strict_budget,without_deduplication,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,103,0,True,,244.268,,244.579,False,False,"['required modality table', 'unavailable or incomplete aggregate maple_ledger']",,100.0,,100.0
+education-strict_budget,education,evaluation,strict_budget,without_compression,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,103,0,True,,282.441,,282.893,False,False,"['required modality table', 'unavailable or incomplete aggregate maple_ledger']",,100.0,,100.0
+education-strict_budget,education,evaluation,strict_budget,without_fusion,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,103,0,True,,270.854,,271.246,False,False,"['required modality table', 'unavailable or incomplete aggregate maple_ledger']",,100.0,,100.0
+education-strict_budget,education,evaluation,strict_budget,without_budgeting,ok,conservative,0,,,,0.0,0.0,0,3,,,False,0,0,0,,103,0,True,,241.066,,241.477,False,False,"['required modality table', 'unavailable or incomplete aggregate maple_ledger']",,100.0,,100.0
+education-strict_budget,education,evaluation,strict_budget,raw,ok,raw,103,,,,0.75,1.0,3,3,,,,0,0,0,,103,103,False,,0.556,,1.069,False,False,[],,0.0,,0.0
+education-strict_budget,education,evaluation,strict_budget,text_only,ok,fixed,103,,,,0.75,1.0,3,3,,,,0,0,0,,103,103,False,,0.579,,1.13,False,False,[],,0.0,,0.0
+education-strict_budget,education,evaluation,strict_budget,text_image,ok,fixed,103,,,,0.75,1.0,3,3,,,,0,0,0,,103,103,False,,0.652,,1.402,False,False,[],,0.0,,0.0
+education-strict_budget,education,evaluation,strict_budget,fixed,ok,fixed,0,,,,0.0,0.0,0,3,,,False,0,0,0,,103,0,True,,216.615,,216.955,False,False,[],,100.0,,100.0
+education-strict_budget,education,evaluation,strict_budget,adaptive,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,103,0,True,,225.26,,225.849,False,False,"['required modality table', 'unavailable or incomplete aggregate maple_ledger']",,100.0,,100.0
+education-strict_budget,education,evaluation,strict_budget,without_relevance,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,103,0,True,,213.086,,213.303,False,False,"['required modality table', 'unavailable or incomplete aggregate maple_ledger']",,100.0,,100.0
+healthcare-text_image,healthcare,evaluation,text_image,without_compression,ok,conservative,34,535,,,0.5,1.0,2,2,,,,1,2,9285,,0,0,True,,522.722,,522.759,False,False,[],,17.07,,
+healthcare-text_image,healthcare,evaluation,text_image,without_fusion,ok,conservative,34,535,,,0.5,1.0,2,2,,,,1,2,2712,,0,0,True,,574.583,,574.678,False,False,[],,17.07,,
+healthcare-text_image,healthcare,evaluation,text_image,without_budgeting,ok,conservative,34,,,,0.5,1.0,2,2,,,,1,2,2712,,0,0,True,,571.905,,571.944,False,False,[],,17.07,,
+healthcare-text_image,healthcare,evaluation,text_image,raw,ok,raw,41,,,,0.3333333333333333,1.0,2,2,,,,2,2,16802,,0,0,True,,0.487,,0.525,False,False,[],,0.0,,
+healthcare-text_image,healthcare,evaluation,text_image,text_only,ok,fixed,34,,,,0.4,1.0,2,2,,,,2,2,16802,,0,0,True,,214.31,,214.349,False,False,[],,17.07,,
+healthcare-text_image,healthcare,evaluation,text_image,text_image,ok,fixed,34,,,,0.5,1.0,2,2,,,,1,2,2712,,0,0,True,,545.415,,545.462,False,False,[],,17.07,,
+healthcare-text_image,healthcare,evaluation,text_image,fixed,ok,fixed,34,,,,0.5,1.0,2,2,,,,1,2,2712,,0,0,True,,550.851,,550.89,False,False,[],,17.07,,
+healthcare-text_image,healthcare,evaluation,text_image,adaptive,ok,conservative,34,535,,,0.5,1.0,2,2,,,,1,2,2712,,0,0,True,,542.835,,542.882,False,False,[],,17.07,,
+healthcare-text_image,healthcare,evaluation,text_image,without_relevance,ok,conservative,41,863,,,0.3333333333333333,1.0,2,2,,,,2,2,4970,,0,0,True,,602.674,,602.723,False,False,[],,0.0,,
+healthcare-text_image,healthcare,evaluation,text_image,without_deduplication,ok,conservative,34,535,,,0.5,1.0,2,2,,,,1,2,2712,,0,0,True,,533.902,,533.949,False,False,[],,17.07,,
+education-conflict,education,evaluation,conflict,without_fusion,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,198.478,,198.517,False,False,[],,0.0,,
+education-conflict,education,evaluation,conflict,without_budgeting,ok,conservative,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,209.024,,209.061,False,False,[],,0.0,,
+education-conflict,education,evaluation,conflict,raw,ok,raw,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.204,,0.251,False,False,[],,0.0,,
+education-conflict,education,evaluation,conflict,text_only,ok,fixed,24,,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,252.506,,252.578,False,False,[],,41.46,,
+education-conflict,education,evaluation,conflict,text_image,ok,fixed,24,,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,201.896,,201.926,False,False,[],,41.46,,
+education-conflict,education,evaluation,conflict,fixed,ok,fixed,24,,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,255.885,,255.919,False,False,[],,41.46,,
+education-conflict,education,evaluation,conflict,adaptive,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,221.25,,221.278,False,False,[],,0.0,,
+education-conflict,education,evaluation,conflict,without_relevance,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,215.805,,215.852,False,False,[],,0.0,,
+education-conflict,education,evaluation,conflict,without_deduplication,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,209.527,,209.56,False,False,[],,0.0,,
+education-conflict,education,evaluation,conflict,without_compression,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,207.559,,207.587,False,False,[],,0.0,,
+environment-text_table,environment,development,text_table,without_budgeting,ok,conservative,80,,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,407.677,,408.041,False,False,[],,45.95,,66.67
+environment-text_table,environment,development,text_table,raw,ok,raw,148,,,,0.5,1.0,4,4,,,,0,0,0,,102,102,True,,0.542,,0.941,False,False,[],,0.0,,0.0
+environment-text_table,environment,development,text_table,text_only,ok,fixed,141,,,,0.5714285714285714,1.0,4,4,,,,0,0,0,,102,102,True,,215.876,,216.171,False,False,[],,4.73,,0.0
+environment-text_table,environment,development,text_table,text_image,ok,fixed,141,,,,0.5714285714285714,1.0,4,4,,,,0,0,0,,102,102,True,,247.476,,247.968,False,False,[],,4.73,,0.0
+environment-text_table,environment,development,text_table,fixed,ok,fixed,73,,,,0.6666666666666666,1.0,4,4,,,True,0,0,0,,102,34,True,,400.799,,401.009,False,False,[],,50.68,,66.67
+environment-text_table,environment,development,text_table,adaptive,ok,conservative,80,277,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,416.361,,416.765,False,False,[],,45.95,,66.67
+environment-text_table,environment,development,text_table,without_relevance,ok,conservative,80,277,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,409.6,,409.847,False,False,[],,45.95,,66.67
+environment-text_table,environment,development,text_table,without_deduplication,ok,conservative,80,277,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,464.83,,465.077,False,False,[],,45.95,,66.67
+environment-text_table,environment,development,text_table,without_compression,ok,conservative,80,277,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,395.596,,395.848,False,False,[],,45.95,,66.67
+environment-text_table,environment,development,text_table,without_fusion,ok,conservative,80,277,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,436.04,,436.364,False,False,[],,45.95,,66.67
+technology-summary,technology,development,summary,raw,ok,raw,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.227,,0.292,False,False,[],,0.0,,
+technology-summary,technology,development,summary,text_only,ok,fixed,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,247.716,,247.77,False,False,[],,17.07,,
+technology-summary,technology,development,summary,text_image,ok,fixed,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,229.532,,229.586,False,False,[],,17.07,,
+technology-summary,technology,development,summary,fixed,ok,fixed,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,230.712,,230.741,False,False,[],,17.07,,
+technology-summary,technology,development,summary,adaptive,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,227.999,,228.043,False,False,[],,17.07,,
+technology-summary,technology,development,summary,without_relevance,ok,balanced,41,216,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,239.43,,239.457,False,False,[],,0.0,,
+technology-summary,technology,development,summary,without_deduplication,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,229.135,,229.17,False,False,[],,17.07,,
+technology-summary,technology,development,summary,without_compression,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,244.633,,244.678,False,False,[],,17.07,,
+technology-summary,technology,development,summary,without_fusion,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,236.175,,236.204,False,False,[],,17.07,,
+technology-summary,technology,development,summary,without_budgeting,ok,balanced,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,256.085,,256.148,False,False,[],,17.07,,
+healthcare-ambiguous,healthcare,evaluation,ambiguous,text_only,ok,fixed,11,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,140.43,,140.459,False,False,[],,52.17,,
+healthcare-ambiguous,healthcare,evaluation,ambiguous,text_image,ok,fixed,11,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,166.134,,166.163,False,False,[],,52.17,,
+healthcare-ambiguous,healthcare,evaluation,ambiguous,fixed,ok,fixed,11,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,137.208,,137.249,False,False,[],,52.17,,
+healthcare-ambiguous,healthcare,evaluation,ambiguous,adaptive,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,170.596,,170.623,False,False,[],,0.0,,
+healthcare-ambiguous,healthcare,evaluation,ambiguous,without_relevance,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,145.208,,145.233,False,False,[],,0.0,,
+healthcare-ambiguous,healthcare,evaluation,ambiguous,without_deduplication,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,149.839,,149.884,False,False,[],,0.0,,
+healthcare-ambiguous,healthcare,evaluation,ambiguous,without_compression,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,142.966,,143.012,False,False,[],,0.0,,
+healthcare-ambiguous,healthcare,evaluation,ambiguous,without_fusion,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,185.513,,185.558,False,False,[],,0.0,,
+healthcare-ambiguous,healthcare,evaluation,ambiguous,without_budgeting,ok,conservative,23,,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,145.903,,145.932,False,False,[],,0.0,,
+healthcare-ambiguous,healthcare,evaluation,ambiguous,raw,ok,raw,23,,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,0.145,,0.194,False,False,[],,0.0,,
+environment-near_duplicate,environment,development,near_duplicate,text_image,ok,fixed,39,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,265.692,,265.739,False,False,[],,11.36,,
+environment-near_duplicate,environment,development,near_duplicate,fixed,ok,fixed,39,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,229.75,,229.784,False,False,[],,11.36,,
+environment-near_duplicate,environment,development,near_duplicate,adaptive,ok,conservative,44,216,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,219.546,,219.575,False,False,[],,0.0,,
+environment-near_duplicate,environment,development,near_duplicate,without_relevance,ok,conservative,44,216,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,292.822,,292.86,False,False,[],,0.0,,
+environment-near_duplicate,environment,development,near_duplicate,without_deduplication,ok,conservative,44,216,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,267.713,,267.766,False,False,[],,0.0,,
+environment-near_duplicate,environment,development,near_duplicate,without_compression,ok,conservative,44,216,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,234.765,,234.793,False,False,[],,0.0,,
+environment-near_duplicate,environment,development,near_duplicate,without_fusion,ok,conservative,44,216,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,261.821,,261.872,False,False,[],,0.0,,
+environment-near_duplicate,environment,development,near_duplicate,without_budgeting,ok,conservative,44,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,251.355,,251.443,False,False,[],,0.0,,
+environment-near_duplicate,environment,development,near_duplicate,raw,ok,raw,44,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.154,,0.188,False,False,[],,0.0,,
+environment-near_duplicate,environment,development,near_duplicate,text_only,ok,fixed,39,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,291.397,,291.442,False,False,[],,11.36,,
+finance-visual,finance,development,visual,fixed,ok,fixed,0,,,,1.0,1.0,1,1,,,,1,2,2514,,0,0,True,,430.647,,430.702,False,False,[],,,,
+finance-visual,finance,development,visual,adaptive,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,2514,,0,0,True,,276.876,,276.932,False,False,[],,,,
+finance-visual,finance,development,visual,without_relevance,ok,conservative,0,803,,,0.5,1.0,1,1,,,,2,2,4772,,0,0,True,,279.093,,279.134,False,False,[],,,,
+finance-visual,finance,development,visual,without_deduplication,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,2514,,0,0,True,,268.997,,269.047,False,False,[],,,,
+finance-visual,finance,development,visual,without_compression,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,8623,,0,0,True,,223.42,,223.476,False,False,[],,,,
+finance-visual,finance,development,visual,without_fusion,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,2514,,0,0,True,,292.464,,292.509,False,False,[],,,,
+finance-visual,finance,development,visual,without_budgeting,ok,conservative,0,,,,1.0,1.0,1,1,,,,1,2,2514,,0,0,True,,279.283,,279.34,False,False,[],,,,
+finance-visual,finance,development,visual,raw,ok,raw,0,,,,0.5,1.0,1,1,,,,2,2,16140,,0,0,True,,0.451,,0.525,False,False,[],,,,
+finance-visual,finance,development,visual,text_only,ok,fixed,0,,,,0.5,1.0,1,1,,,,2,2,16140,,0,0,True,,0.499,,0.557,False,False,[],,,,
+finance-visual,finance,development,visual,text_image,ok,fixed,0,,,,1.0,1.0,1,1,,,,1,2,2514,,0,0,True,,316.75,,316.791,False,False,[],,,,
+education-aggregation,education,evaluation,aggregation,adaptive,ok,conservative,35,212,,,1.0,1.0,3,3,,,True,0,0,0,,124,35,True,,220.829,,221.315,False,False,[],,71.77,,71.77
+education-aggregation,education,evaluation,aggregation,without_relevance,ok,conservative,35,212,,,1.0,1.0,3,3,,,True,0,0,0,,124,35,True,,200.251,,200.543,False,False,[],,71.77,,71.77
+education-aggregation,education,evaluation,aggregation,without_deduplication,ok,conservative,35,212,,,1.0,1.0,3,3,,,True,0,0,0,,124,35,True,,181.827,,182.35,False,False,[],,71.77,,71.77
+education-aggregation,education,evaluation,aggregation,without_compression,ok,conservative,35,212,,,1.0,1.0,3,3,,,True,0,0,0,,124,35,True,,198.078,,198.454,False,False,[],,71.77,,71.77
+education-aggregation,education,evaluation,aggregation,without_fusion,ok,conservative,35,212,,,1.0,1.0,3,3,,,True,0,0,0,,124,35,True,,197.552,,198.211,False,False,[],,71.77,,71.77
+education-aggregation,education,evaluation,aggregation,without_budgeting,ok,conservative,35,,,,1.0,1.0,3,3,,,True,0,0,0,,124,35,True,,193.637,,193.872,False,False,[],,71.77,,71.77
+education-aggregation,education,evaluation,aggregation,raw,ok,raw,124,,,,0.6,1.0,3,3,,,,0,0,0,,124,124,True,,0.531,,0.825,False,False,[],,0.0,,0.0
+education-aggregation,education,evaluation,aggregation,text_only,ok,fixed,124,,,,0.6,1.0,3,3,,,,0,0,0,,124,124,True,,0.502,,1.174,False,False,[],,0.0,,0.0
+education-aggregation,education,evaluation,aggregation,text_image,ok,fixed,124,,,,0.6,1.0,3,3,,,,0,0,0,,124,124,True,,0.477,,0.763,False,False,[],,0.0,,0.0
+education-aggregation,education,evaluation,aggregation,fixed,ok,fixed,35,,,,1.0,1.0,3,3,,,True,0,0,0,,124,35,True,,212.28,,212.675,False,False,[],,71.77,,71.77
+healthcare-summary,healthcare,development,summary,without_relevance,ok,balanced,41,216,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,246.946,,246.977,False,False,[],,0.0,,
+healthcare-summary,healthcare,development,summary,without_deduplication,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,256.7,,256.75,False,False,[],,17.07,,
+healthcare-summary,healthcare,development,summary,without_compression,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,268.919,,268.974,False,False,[],,17.07,,
+healthcare-summary,healthcare,development,summary,without_fusion,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,276.744,,276.795,False,False,[],,17.07,,
+healthcare-summary,healthcare,development,summary,without_budgeting,ok,balanced,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,265.45,,265.503,False,False,[],,17.07,,
+healthcare-summary,healthcare,development,summary,raw,ok,raw,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.166,,0.203,False,False,[],,0.0,,
+healthcare-summary,healthcare,development,summary,text_only,ok,fixed,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,234.558,,234.595,False,False,[],,17.07,,
+healthcare-summary,healthcare,development,summary,text_image,ok,fixed,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,246.074,,246.104,False,False,[],,17.07,,
+healthcare-summary,healthcare,development,summary,fixed,ok,fixed,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,275.391,,275.421,False,False,[],,17.07,,
+healthcare-summary,healthcare,development,summary,adaptive,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,250.778,,250.85,False,False,[],,17.07,,
+finance-text_table,finance,development,text_table,without_deduplication,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,553.569,,553.822,False,False,[],,47.55,,66.67
+finance-text_table,finance,development,text_table,without_compression,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,625.033,,625.603,False,False,[],,47.55,,66.67
+finance-text_table,finance,development,text_table,without_fusion,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,628.557,,629.913,False,False,[],,47.55,,66.67
+finance-text_table,finance,development,text_table,without_budgeting,ok,conservative,75,,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,623.573,,624.278,False,False,[],,47.55,,66.67
+finance-text_table,finance,development,text_table,raw,ok,raw,143,,,,0.5,1.0,4,4,,,,0,0,0,,102,102,True,,0.525,,0.909,False,False,[],,0.0,,0.0
+finance-text_table,finance,development,text_table,text_only,ok,fixed,136,,,,0.5714285714285714,1.0,4,4,,,,0,0,0,,102,102,True,,321.378,,321.973,False,False,[],,4.9,,0.0
+finance-text_table,finance,development,text_table,text_image,ok,fixed,136,,,,0.5714285714285714,1.0,4,4,,,,0,0,0,,102,102,True,,315.617,,315.997,False,False,[],,4.9,,0.0
+finance-text_table,finance,development,text_table,fixed,ok,fixed,68,,,,0.6666666666666666,1.0,4,4,,,True,0,0,0,,102,34,True,,480.11,,480.324,False,False,[],,52.45,,66.67
+finance-text_table,finance,development,text_table,adaptive,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,468.369,,468.729,False,False,[],,47.55,,66.67
+finance-text_table,finance,development,text_table,without_relevance,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,461.35,,461.688,False,False,[],,47.55,,66.67
+education-ambiguous,education,evaluation,ambiguous,without_compression,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,151.655,,151.686,False,False,[],,0.0,,
+education-ambiguous,education,evaluation,ambiguous,without_fusion,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,199.915,,199.943,False,False,[],,0.0,,
+education-ambiguous,education,evaluation,ambiguous,without_budgeting,ok,conservative,23,,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,141.546,,141.572,False,False,[],,0.0,,
+education-ambiguous,education,evaluation,ambiguous,raw,ok,raw,23,,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,0.14,,0.177,False,False,[],,0.0,,
+education-ambiguous,education,evaluation,ambiguous,text_only,ok,fixed,11,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,187.84,,187.873,False,False,[],,52.17,,
+education-ambiguous,education,evaluation,ambiguous,text_image,ok,fixed,11,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,163.967,,163.992,False,False,[],,52.17,,
+education-ambiguous,education,evaluation,ambiguous,fixed,ok,fixed,11,,,,1.0,0.5,1,2,,,,0,0,0,,0,0,True,,143.77,,143.796,False,False,[],,52.17,,
+education-ambiguous,education,evaluation,ambiguous,adaptive,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,175.407,,175.453,False,False,[],,0.0,,
+education-ambiguous,education,evaluation,ambiguous,without_relevance,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,148.82,,148.859,False,False,[],,0.0,,
+education-ambiguous,education,evaluation,ambiguous,without_deduplication,ok,conservative,23,189,,,1.0,1.0,2,2,,,,0,0,0,,0,0,True,,184.432,,184.466,False,False,[],,0.0,,
+environment-aggregation,environment,development,aggregation,without_fusion,ok,conservative,34,212,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,198.787,,199.248,False,False,[],,72.36,,72.36
+environment-aggregation,environment,development,aggregation,without_budgeting,ok,conservative,34,,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,197.503,,197.863,False,False,[],,72.36,,72.36
+environment-aggregation,environment,development,aggregation,raw,ok,raw,123,,,,0.6,1.0,3,3,,,,0,0,0,,123,123,True,,0.482,,0.901,False,False,[],,0.0,,0.0
+environment-aggregation,environment,development,aggregation,text_only,ok,fixed,123,,,,0.6,1.0,3,3,,,,0,0,0,,123,123,True,,0.39,,0.672,False,False,[],,0.0,,0.0
+environment-aggregation,environment,development,aggregation,text_image,ok,fixed,123,,,,0.6,1.0,3,3,,,,0,0,0,,123,123,True,,0.409,,0.688,False,False,[],,0.0,,0.0
+environment-aggregation,environment,development,aggregation,fixed,ok,fixed,34,,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,176.28,,176.555,False,False,[],,72.36,,72.36
+environment-aggregation,environment,development,aggregation,adaptive,ok,conservative,34,212,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,173.667,,173.915,False,False,[],,72.36,,72.36
+environment-aggregation,environment,development,aggregation,without_relevance,ok,conservative,34,212,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,188.957,,189.505,False,False,[],,72.36,,72.36
+environment-aggregation,environment,development,aggregation,without_deduplication,ok,conservative,34,212,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,174.739,,175.113,False,False,[],,72.36,,72.36
+environment-aggregation,environment,development,aggregation,without_compression,ok,conservative,34,212,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,194.001,,194.518,False,False,[],,72.36,,72.36
+healthcare-three_modalities,healthcare,evaluation,three_modalities,without_budgeting,ok,conservative,75,,,,0.625,1.0,5,5,,,True,1,2,2712,,102,34,True,,664.078,,664.312,False,False,[],,47.55,,66.67
+healthcare-three_modalities,healthcare,evaluation,three_modalities,raw,ok,raw,143,,,,0.5,1.0,5,5,,,,2,2,16802,,102,102,True,,0.982,,1.491,False,False,[],,0.0,,0.0
+healthcare-three_modalities,healthcare,evaluation,three_modalities,text_only,ok,fixed,136,,,,0.5555555555555556,1.0,5,5,,,,2,2,16802,,102,102,True,,200.752,,201.062,False,False,[],,4.9,,0.0
+healthcare-three_modalities,healthcare,evaluation,three_modalities,text_image,ok,fixed,136,,,,0.625,1.0,5,5,,,,1,2,2712,,102,102,True,,498.612,,498.95,False,False,[],,4.9,,0.0
+healthcare-three_modalities,healthcare,evaluation,three_modalities,fixed,ok,fixed,68,,,,0.7142857142857143,1.0,5,5,,,True,1,2,2712,,102,34,True,,690.226,,690.5,False,False,[],,52.45,,66.67
+healthcare-three_modalities,healthcare,evaluation,three_modalities,adaptive,ok,conservative,75,602,,,0.625,1.0,5,5,,,True,1,2,2712,,102,34,True,,636.377,,636.765,False,False,[],,47.55,,66.67
+healthcare-three_modalities,healthcare,evaluation,three_modalities,without_relevance,ok,conservative,75,922,,,0.5555555555555556,1.0,5,5,,,True,2,2,4970,,102,34,True,,683.0,,683.251,False,False,[],,47.55,,66.67
+healthcare-three_modalities,healthcare,evaluation,three_modalities,without_deduplication,ok,conservative,75,602,,,0.625,1.0,5,5,,,True,1,2,2712,,102,34,True,,611.435,,611.697,False,False,[],,47.55,,66.67
+healthcare-three_modalities,healthcare,evaluation,three_modalities,without_compression,ok,conservative,75,602,,,0.625,1.0,5,5,,,True,1,2,9285,,102,34,True,,554.813,,555.141,False,False,[],,47.55,,66.67
+healthcare-three_modalities,healthcare,evaluation,three_modalities,without_fusion,ok,conservative,75,602,,,0.625,1.0,5,5,,,True,1,2,2712,,102,34,True,,649.532,,649.872,False,False,[],,47.55,,66.67
+finance-text_image,finance,evaluation,text_image,raw,ok,raw,41,,,,0.3333333333333333,1.0,2,2,,,,2,2,16140,,0,0,True,,0.428,,0.465,False,False,[],,0.0,,
+finance-text_image,finance,evaluation,text_image,text_only,ok,fixed,34,,,,0.4,1.0,2,2,,,,2,2,16140,,0,0,True,,202.37,,202.409,False,False,[],,17.07,,
+finance-text_image,finance,evaluation,text_image,text_image,ok,fixed,34,,,,0.5,1.0,2,2,,,,1,2,2514,,0,0,True,,480.821,,480.858,False,False,[],,17.07,,
+finance-text_image,finance,evaluation,text_image,fixed,ok,fixed,34,,,,0.5,1.0,2,2,,,,1,2,2514,,0,0,True,,504.489,,504.537,False,False,[],,17.07,,
+finance-text_image,finance,evaluation,text_image,adaptive,ok,conservative,34,535,,,0.5,1.0,2,2,,,,1,2,2514,,0,0,True,,508.072,,508.11,False,False,[],,17.07,,
+finance-text_image,finance,evaluation,text_image,without_relevance,ok,conservative,41,863,,,0.3333333333333333,1.0,2,2,,,,2,2,4772,,0,0,True,,550.168,,550.213,False,False,[],,0.0,,
+finance-text_image,finance,evaluation,text_image,without_deduplication,ok,conservative,34,535,,,0.5,1.0,2,2,,,,1,2,2514,,0,0,True,,527.749,,527.786,False,False,[],,17.07,,
+finance-text_image,finance,evaluation,text_image,without_compression,ok,conservative,34,535,,,0.5,1.0,2,2,,,,1,2,8623,,0,0,True,,465.543,,465.584,False,False,[],,17.07,,
+finance-text_image,finance,evaluation,text_image,without_fusion,ok,conservative,34,535,,,0.5,1.0,2,2,,,,1,2,2514,,0,0,True,,550.073,,550.111,False,False,[],,17.07,,
+finance-text_image,finance,evaluation,text_image,without_budgeting,ok,conservative,34,,,,0.5,1.0,2,2,,,,1,2,2514,,0,0,True,,546.63,,546.685,False,False,[],,17.07,,
+environment-conflict,environment,evaluation,conflict,text_only,ok,fixed,39,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,190.936,,190.967,False,False,[],,11.36,,
+environment-conflict,environment,evaluation,conflict,text_image,ok,fixed,39,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,193.224,,193.252,False,False,[],,11.36,,
+environment-conflict,environment,evaluation,conflict,fixed,ok,fixed,39,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,204.432,,204.461,False,False,[],,11.36,,
+environment-conflict,environment,evaluation,conflict,adaptive,ok,conservative,44,222,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,224.832,,224.882,False,False,[],,0.0,,
+environment-conflict,environment,evaluation,conflict,without_relevance,ok,conservative,44,222,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,216.663,,216.744,False,False,[],,0.0,,
+environment-conflict,environment,evaluation,conflict,without_deduplication,ok,conservative,44,222,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,228.623,,228.675,False,False,[],,0.0,,
+environment-conflict,environment,evaluation,conflict,without_compression,ok,conservative,44,222,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,211.407,,211.447,False,False,[],,0.0,,
+environment-conflict,environment,evaluation,conflict,without_fusion,ok,conservative,44,222,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,229.551,,229.58,False,False,[],,0.0,,
+environment-conflict,environment,evaluation,conflict,without_budgeting,ok,conservative,44,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,224.192,,224.258,False,False,[],,0.0,,
+environment-conflict,environment,evaluation,conflict,raw,ok,raw,44,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.159,,0.192,False,False,[],,0.0,,
+finance-conflict,finance,evaluation,conflict,text_image,ok,fixed,36,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,217.193,,217.224,False,False,[],,12.2,,
+finance-conflict,finance,evaluation,conflict,fixed,ok,fixed,36,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,229.68,,229.719,False,False,[],,12.2,,
+finance-conflict,finance,evaluation,conflict,adaptive,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,205.914,,205.942,False,False,[],,0.0,,
+finance-conflict,finance,evaluation,conflict,without_relevance,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,216.484,,216.511,False,False,[],,0.0,,
+finance-conflict,finance,evaluation,conflict,without_deduplication,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,199.641,,199.685,False,False,[],,0.0,,
+finance-conflict,finance,evaluation,conflict,without_compression,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,229.413,,229.441,False,False,[],,0.0,,
+finance-conflict,finance,evaluation,conflict,without_fusion,ok,conservative,41,218,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,220.69,,220.717,False,False,[],,0.0,,
+finance-conflict,finance,evaluation,conflict,without_budgeting,ok,conservative,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,227.406,,227.435,False,False,[],,0.0,,
+finance-conflict,finance,evaluation,conflict,raw,ok,raw,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.141,,0.174,False,False,[],,0.0,,
+finance-conflict,finance,evaluation,conflict,text_only,ok,fixed,36,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,196.098,,196.128,False,False,[],,12.2,,
+technology-visual,technology,development,visual,fixed,ok,fixed,0,,,,1.0,1.0,1,1,,,,1,2,2380,,0,0,True,,307.079,,307.139,False,False,[],,,,
+technology-visual,technology,development,visual,adaptive,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,2380,,0,0,True,,207.101,,207.14,False,False,[],,,,
+technology-visual,technology,development,visual,without_relevance,ok,conservative,0,803,,,0.5,1.0,1,1,,,,2,2,4638,,0,0,True,,253.067,,253.137,False,False,[],,,,
+technology-visual,technology,development,visual,without_deduplication,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,2380,,0,0,True,,208.863,,208.9,False,False,[],,,,
+technology-visual,technology,development,visual,without_compression,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,8641,,0,0,True,,153.493,,153.541,False,False,[],,,,
+technology-visual,technology,development,visual,without_fusion,ok,conservative,0,483,,,1.0,1.0,1,1,,,,1,2,2380,,0,0,True,,211.361,,211.399,False,False,[],,,,
+technology-visual,technology,development,visual,without_budgeting,ok,conservative,0,,,,1.0,1.0,1,1,,,,1,2,2380,,0,0,True,,209.289,,209.348,False,False,[],,,,
+technology-visual,technology,development,visual,raw,ok,raw,0,,,,0.5,1.0,1,1,,,,2,2,16158,,0,0,True,,0.464,,0.514,False,False,[],,,,
+technology-visual,technology,development,visual,text_only,ok,fixed,0,,,,0.5,1.0,1,1,,,,2,2,16158,,0,0,True,,0.544,,0.602,False,False,[],,,,
+technology-visual,technology,development,visual,text_image,ok,fixed,0,,,,1.0,1.0,1,1,,,,1,2,2380,,0,0,True,,262.178,,262.249,False,False,[],,,,
+technology-aggregation,technology,evaluation,aggregation,adaptive,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,162.028,,162.466,False,False,[],,72.36,,72.36
+technology-aggregation,technology,evaluation,aggregation,without_relevance,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,155.184,,155.523,False,False,[],,72.36,,72.36
+technology-aggregation,technology,evaluation,aggregation,without_deduplication,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,151.745,,152.09,False,False,[],,72.36,,72.36
+technology-aggregation,technology,evaluation,aggregation,without_compression,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,147.429,,147.671,False,False,[],,72.36,,72.36
+technology-aggregation,technology,evaluation,aggregation,without_fusion,ok,conservative,34,211,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,168.226,,168.469,False,False,[],,72.36,,72.36
+technology-aggregation,technology,evaluation,aggregation,without_budgeting,ok,conservative,34,,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,139.51,,139.956,False,False,[],,72.36,,72.36
+technology-aggregation,technology,evaluation,aggregation,raw,ok,raw,123,,,,0.6,1.0,3,3,,,,0,0,0,,123,123,True,,0.444,,0.911,False,False,[],,0.0,,0.0
+technology-aggregation,technology,evaluation,aggregation,text_only,ok,fixed,123,,,,0.6,1.0,3,3,,,,0,0,0,,123,123,True,,0.551,,1.073,False,False,[],,0.0,,0.0
+technology-aggregation,technology,evaluation,aggregation,text_image,ok,fixed,123,,,,0.6,1.0,3,3,,,,0,0,0,,123,123,True,,0.374,,0.67,False,False,[],,0.0,,0.0
+technology-aggregation,technology,evaluation,aggregation,fixed,ok,fixed,34,,,,1.0,1.0,3,3,,,True,0,0,0,,123,34,True,,143.941,,144.186,False,False,[],,72.36,,72.36
+technology-text_table,technology,development,text_table,without_relevance,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,341.045,,341.257,False,False,[],,47.55,,66.67
+technology-text_table,technology,development,text_table,without_deduplication,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,325.997,,326.209,False,False,[],,47.55,,66.67
+technology-text_table,technology,development,text_table,without_compression,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,350.457,,350.771,False,False,[],,47.55,,66.67
+technology-text_table,technology,development,text_table,without_fusion,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,355.435,,355.657,False,False,[],,47.55,,66.67
+technology-text_table,technology,development,text_table,without_budgeting,ok,conservative,75,,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,346.543,,346.78,False,False,[],,47.55,,66.67
+technology-text_table,technology,development,text_table,raw,ok,raw,143,,,,0.5,1.0,4,4,,,,0,0,0,,102,102,True,,0.549,,0.942,False,False,[],,0.0,,0.0
+technology-text_table,technology,development,text_table,text_only,ok,fixed,136,,,,0.5714285714285714,1.0,4,4,,,,0,0,0,,102,102,True,,262.19,,262.607,False,False,[],,4.9,,0.0
+technology-text_table,technology,development,text_table,text_image,ok,fixed,136,,,,0.5714285714285714,1.0,4,4,,,,0,0,0,,102,102,True,,242.444,,242.98,False,False,[],,4.9,,0.0
+technology-text_table,technology,development,text_table,fixed,ok,fixed,68,,,,0.6666666666666666,1.0,4,4,,,True,0,0,0,,102,34,True,,423.643,,423.858,False,False,[],,52.45,,66.67
+technology-text_table,technology,development,text_table,adaptive,ok,conservative,75,270,,,0.5714285714285714,1.0,4,4,,,True,0,0,0,,102,34,True,,435.138,,435.358,False,False,[],,47.55,,66.67
+healthcare-strict_budget,healthcare,evaluation,strict_budget,without_deduplication,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,184.616,,185.024,False,False,"['required modality table', 'unavailable or incomplete aggregate cedar_ledger']",,100.0,,100.0
+healthcare-strict_budget,healthcare,evaluation,strict_budget,without_compression,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,182.182,,182.386,False,False,"['required modality table', 'unavailable or incomplete aggregate cedar_ledger']",,100.0,,100.0
+healthcare-strict_budget,healthcare,evaluation,strict_budget,without_fusion,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,180.071,,180.373,False,False,"['required modality table', 'unavailable or incomplete aggregate cedar_ledger']",,100.0,,100.0
+healthcare-strict_budget,healthcare,evaluation,strict_budget,without_budgeting,ok,conservative,0,,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,172.859,,173.153,False,False,"['required modality table', 'unavailable or incomplete aggregate cedar_ledger']",,100.0,,100.0
+healthcare-strict_budget,healthcare,evaluation,strict_budget,raw,ok,raw,102,,,,0.75,1.0,3,3,,,,0,0,0,,102,102,False,,0.386,,0.631,False,False,[],,0.0,,0.0
+healthcare-strict_budget,healthcare,evaluation,strict_budget,text_only,ok,fixed,102,,,,0.75,1.0,3,3,,,,0,0,0,,102,102,False,,0.396,,0.659,False,False,[],,0.0,,0.0
+healthcare-strict_budget,healthcare,evaluation,strict_budget,text_image,ok,fixed,102,,,,0.75,1.0,3,3,,,,0,0,0,,102,102,False,,0.373,,0.648,False,False,[],,0.0,,0.0
+healthcare-strict_budget,healthcare,evaluation,strict_budget,fixed,ok,fixed,0,,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,170.807,,171.001,False,False,[],,100.0,,100.0
+healthcare-strict_budget,healthcare,evaluation,strict_budget,adaptive,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,179.281,,179.65,False,False,"['required modality table', 'unavailable or incomplete aggregate cedar_ledger']",,100.0,,100.0
+healthcare-strict_budget,healthcare,evaluation,strict_budget,without_relevance,ok,conservative,0,171,,,0.0,0.0,0,3,,,False,0,0,0,,102,0,True,,171.325,,171.823,False,False,"['required modality table', 'unavailable or incomplete aggregate cedar_ledger']",,100.0,,100.0
+finance-summary,finance,development,summary,without_compression,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,249.013,,249.043,False,False,[],,17.07,,
+finance-summary,finance,development,summary,without_fusion,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,217.31,,217.338,False,False,[],,17.07,,
+finance-summary,finance,development,summary,without_budgeting,ok,balanced,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,240.361,,240.429,False,False,[],,17.07,,
+finance-summary,finance,development,summary,raw,ok,raw,41,,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,0.136,,0.168,False,False,[],,0.0,,
+finance-summary,finance,development,summary,text_only,ok,fixed,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,230.874,,230.903,False,False,[],,17.07,,
+finance-summary,finance,development,summary,text_image,ok,fixed,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,228.545,,228.588,False,False,[],,17.07,,
+finance-summary,finance,development,summary,fixed,ok,fixed,34,,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,235.04,,235.07,False,False,[],,17.07,,
+finance-summary,finance,development,summary,adaptive,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,212.013,,212.058,False,False,[],,17.07,,
+finance-summary,finance,development,summary,without_relevance,ok,balanced,41,216,,,0.5,1.0,2,2,,,,0,0,0,,0,0,True,,210.544,,210.586,False,False,[],,0.0,,
+finance-summary,finance,development,summary,without_deduplication,ok,balanced,34,208,,,0.6666666666666666,1.0,2,2,,,,0,0,0,,0,0,True,,228.336,,228.389,False,False,[],,17.07,,
+finance-three_modalities,finance,development,three_modalities,without_fusion,ok,conservative,75,602,,,0.625,1.0,5,5,,,True,1,2,2514,,102,34,True,,736.172,,736.478,False,False,[],,47.55,,66.67
+finance-three_modalities,finance,development,three_modalities,without_budgeting,ok,conservative,75,,,,0.625,1.0,5,5,,,True,1,2,2514,,102,34,True,,776.677,,777.198,False,False,[],,47.55,,66.67
+finance-three_modalities,finance,development,three_modalities,raw,ok,raw,143,,,,0.5,1.0,5,5,,,,2,2,16140,,102,102,True,,0.693,,0.985,False,False,[],,0.0,,0.0
+finance-three_modalities,finance,development,three_modalities,text_only,ok,fixed,136,,,,0.5555555555555556,1.0,5,5,,,,2,2,16140,,102,102,True,,227.816,,228.25,False,False,[],,4.9,,0.0
+finance-three_modalities,finance,development,three_modalities,text_image,ok,fixed,136,,,,0.625,1.0,5,5,,,,1,2,2514,,102,102,True,,539.054,,539.704,False,False,[],,4.9,,0.0
+finance-three_modalities,finance,development,three_modalities,fixed,ok,fixed,68,,,,0.7142857142857143,1.0,5,5,,,True,1,2,2514,,102,34,True,,714.52,,714.756,False,False,[],,52.45,,66.67
+finance-three_modalities,finance,development,three_modalities,adaptive,ok,conservative,75,602,,,0.625,1.0,5,5,,,True,1,2,2514,,102,34,True,,675.091,,675.346,False,False,[],,47.55,,66.67
+finance-three_modalities,finance,development,three_modalities,without_relevance,ok,conservative,75,922,,,0.5555555555555556,1.0,5,5,,,True,2,2,4772,,102,34,True,,724.795,,725.223,False,False,[],,47.55,,66.67
+finance-three_modalities,finance,development,three_modalities,without_deduplication,ok,conservative,75,602,,,0.625,1.0,5,5,,,True,1,2,2514,,102,34,True,,655.975,,656.218,False,False,[],,47.55,,66.67
+finance-three_modalities,finance,development,three_modalities,without_compression,ok,conservative,75,602,,,0.625,1.0,5,5,,,True,1,2,8623,,102,34,True,,594.492,,594.731,False,False,[],,47.55,,66.67
+healthcare-temporal,healthcare,evaluation,temporal,without_budgeting,ok,conservative,39,,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,172.328,,172.808,False,False,['required modality text'],,68.55,,68.55
+healthcare-temporal,healthcare,evaluation,temporal,raw,ok,raw,124,,,,1.0,1.0,4,4,,,,0,0,0,,124,124,True,,0.372,,0.678,False,False,[],,0.0,,0.0
+healthcare-temporal,healthcare,evaluation,temporal,text_only,ok,fixed,124,,,,1.0,1.0,4,4,,,,0,0,0,,124,124,True,,0.542,,1.102,False,False,[],,0.0,,0.0
+healthcare-temporal,healthcare,evaluation,temporal,text_image,ok,fixed,124,,,,1.0,1.0,4,4,,,,0,0,0,,124,124,True,,0.642,,1.151,False,False,[],,0.0,,0.0
+healthcare-temporal,healthcare,evaluation,temporal,fixed,ok,fixed,39,,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,152.189,,152.458,False,False,[],,68.55,,68.55
+healthcare-temporal,healthcare,evaluation,temporal,adaptive,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,154.009,,154.253,False,False,['required modality text'],,68.55,,68.55
+healthcare-temporal,healthcare,evaluation,temporal,without_relevance,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,151.99,,152.306,False,False,['required modality text'],,68.55,,68.55
+healthcare-temporal,healthcare,evaluation,temporal,without_deduplication,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,175.764,,176.028,False,False,['required modality text'],,68.55,,68.55
+healthcare-temporal,healthcare,evaluation,temporal,without_compression,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,180.938,,181.23,False,False,['required modality text'],,68.55,,68.55
+healthcare-temporal,healthcare,evaluation,temporal,without_fusion,ok,conservative,39,222,,,1.0,1.0,4,4,,,True,0,0,0,,124,39,True,,146.365,,146.743,False,False,['required modality text'],,68.55,,68.55

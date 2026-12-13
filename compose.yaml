@@ -1,0 +1,36 @@
+services:
+  backend:
+    build: .
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      CONTEXTPILOT_HOST: 0.0.0.0
+      CONTEXTPILOT_PORT: 8000
+      CONTEXTPILOT_STORAGE_DIR: /state
+      CONTEXTPILOT_PROVIDER_URL: ${CONTEXTPILOT_DOCKER_PROVIDER_URL:-http://host.docker.internal:11434}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    volumes:
+      - contextpilot-models:/cache
+      - contextpilot-state:/state
+    restart: unless-stopped
+  frontend:
+    build: frontend
+    depends_on:
+      backend:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${CONTEXTPILOT_WEB_PORT:-8080}:80"
+    restart: unless-stopped
+  ollama:
+    image: ollama/ollama
+    profiles: ["ollama"]
+    volumes:
+      - ollama-models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  contextpilot-models:
+  contextpilot-state:
+  ollama-models:

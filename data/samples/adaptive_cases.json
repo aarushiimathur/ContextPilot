@@ -1,0 +1,3312 @@
+[
+  {
+    "id": "finance-factual",
+    "domain": "finance",
+    "split": "evaluation",
+    "family": "factual",
+    "query": "Who coordinates Granite invoice, according to the memo?",
+    "text": "The Granite invoice coordinator is the Granite operations team. The draft Granite invoice operations memo was replaced by the signed memo. The signed Granite invoice memo uses the Granite ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Granite operations team"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "finance-summary",
+    "domain": "finance",
+    "split": "development",
+    "family": "summary",
+    "query": "Summarize the Granite invoice memo, including the coordinator and signed protocol.",
+    "text": "The Granite invoice coordinator is the Granite operations team. The draft Granite invoice operations memo was replaced by the signed memo. The signed Granite invoice memo uses the Granite ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Granite operations team"
+      ],
+      [
+        "Granite ledger protocol"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "finance-visual",
+    "domain": "finance",
+    "split": "development",
+    "family": "visual",
+    "query": "What Q2 value does the Granite invoice chart show?",
+    "text": "",
+    "images": [
+      {
+        "id": "finance-visual-primary",
+        "title": "Granite quarterly invoice",
+        "values": [
+          14,
+          73
+        ],
+        "caption": "Granite invoice quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "finance-visual-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "image": [
+        "finance-visual-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "73"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "chart_q2": "73"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "finance-aggregation",
+    "domain": "finance",
+    "split": "evaluation",
+    "family": "aggregation",
+    "query": "What is the Q1 2025 total quantity in the Granite ledger, in credits?",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "granite_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "21",
+            "region": "Granite"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "38",
+            "region": "Granite"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Granite"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "14",
+            "region": "Granite"
+          },
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "21",
+            "region": "Granite"
+          }
+        ],
+        "unit": "credits"
+      }
+    ],
+    "table_queries": {
+      "granite_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "granite_ledger:1",
+        "granite_ledger:2",
+        "granite_ledger:3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "59"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "59"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "finance-temporal",
+    "domain": "finance",
+    "split": "evaluation",
+    "family": "temporal",
+    "query": "Compare total Granite invoice ledger quantity between Q1 2025 and Q2 2025. Report both totals.",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "granite_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "21",
+            "region": "Granite",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "38",
+            "region": "Granite",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Granite",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "14",
+            "region": "Granite",
+            "quarter": "Q2"
+          }
+        ],
+        "unit": "credits"
+      }
+    ],
+    "table_queries": {
+      "granite_ledger": {
+        "aggregation": {
+          "operation": "compare",
+          "column": "quantity",
+          "group_by": [
+            "quarter"
+          ],
+          "baseline": "Q1",
+          "target": "Q2"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "granite_ledger:1",
+        "granite_ledger:2",
+        "granite_ledger:3",
+        "granite_ledger:4"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "59"
+      ],
+      [
+        "14"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "59",
+      "q2_total": "14"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "finance-text_table",
+    "domain": "finance",
+    "split": "development",
+    "family": "text_table",
+    "query": "What is the Q1 2025 total quantity in the Granite ledger, in credits? What protocol does the signed Granite invoice memo use?",
+    "text": "The Granite invoice coordinator is the Granite operations team. The draft Granite invoice operations memo was replaced by the signed memo. The signed Granite invoice memo uses the Granite ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [
+      {
+        "id": "granite_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "21",
+            "region": "Granite"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "38",
+            "region": "Granite"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Granite"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "14",
+            "region": "Granite"
+          }
+        ],
+        "unit": "credits"
+      }
+    ],
+    "table_queries": {
+      "granite_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "granite_ledger:1",
+        "granite_ledger:2",
+        "granite_ledger:3"
+      ],
+      "text": [
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "59"
+      ],
+      [
+        "Granite ledger protocol"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "59"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "finance-text_image",
+    "domain": "finance",
+    "split": "evaluation",
+    "family": "text_image",
+    "query": "What protocol does the signed Granite invoice memo use? What Q2 value does the Granite invoice chart show?",
+    "text": "The Granite invoice coordinator is the Granite operations team. The draft Granite invoice operations memo was replaced by the signed memo. The signed Granite invoice memo uses the Granite ledger protocol. The storage closet contains spare furniture.",
+    "images": [
+      {
+        "id": "finance-text_image-primary",
+        "title": "Granite quarterly invoice",
+        "values": [
+          14,
+          73
+        ],
+        "caption": "Granite invoice quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "finance-text_image-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "3"
+      ],
+      "image": [
+        "finance-text_image-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Granite ledger protocol"
+      ],
+      [
+        "73"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "chart_q2": "73"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "finance-three_modalities",
+    "domain": "finance",
+    "split": "development",
+    "family": "three_modalities",
+    "query": "What is the Q1 2025 total quantity in the Granite ledger, in credits? What protocol does the signed Granite invoice memo use? What Q2 value does the Granite invoice chart show?",
+    "text": "The Granite invoice coordinator is the Granite operations team. The draft Granite invoice operations memo was replaced by the signed memo. The signed Granite invoice memo uses the Granite ledger protocol. The storage closet contains spare furniture.",
+    "images": [
+      {
+        "id": "finance-three_modalities-primary",
+        "title": "Granite quarterly invoice",
+        "values": [
+          14,
+          73
+        ],
+        "caption": "Granite invoice quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "finance-three_modalities-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [
+      {
+        "id": "granite_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "21",
+            "region": "Granite"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "38",
+            "region": "Granite"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Granite"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "14",
+            "region": "Granite"
+          }
+        ],
+        "unit": "credits"
+      }
+    ],
+    "table_queries": {
+      "granite_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "granite_ledger:1",
+        "granite_ledger:2",
+        "granite_ledger:3"
+      ],
+      "text": [
+        "3"
+      ],
+      "image": [
+        "finance-three_modalities-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "59"
+      ],
+      [
+        "Granite ledger protocol"
+      ],
+      [
+        "73"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "59",
+      "chart_q2": "73"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "finance-conflict",
+    "domain": "finance",
+    "split": "evaluation",
+    "family": "conflict",
+    "query": "According to the signed Granite invoice memo, what April quantity supersedes the draft?",
+    "text": "The draft Granite invoice memo records 21 credits in April. The signed Granite invoice memo records 38 credits in April. The signed Granite invoice memo records 21 credits in March. September filing is unrelated.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "2"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "38"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "signed_april": "38"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "finance-near_duplicate",
+    "domain": "finance",
+    "split": "development",
+    "family": "near_duplicate",
+    "query": "Compare March and April quantities in the signed Granite invoice memo.",
+    "text": "The draft Granite invoice memo records 21 credits in April. The signed Granite invoice memo records 38 credits in April. The signed Granite invoice memo records 21 credits in March. September filing is unrelated.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "2",
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "21"
+      ],
+      [
+        "38"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "signed_march": "21",
+      "signed_april": "38"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "finance-ambiguous",
+    "domain": "finance",
+    "split": "evaluation",
+    "family": "ambiguous",
+    "query": "What should we use for the Granite invoice figure?",
+    "text": "The Granite invoice draft lists a target and actual quantity. The query must specify target or actual before choosing a figure.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "2"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "target"
+      ],
+      [
+        "actual"
+      ],
+      [
+        "specify",
+        "clarify",
+        "ambiguous",
+        "which"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "finance-strict_budget",
+    "domain": "finance",
+    "split": "evaluation",
+    "family": "strict_budget",
+    "query": "What is the Q1 2025 total quantity in the Granite ledger, in credits?",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "granite_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "21",
+            "region": "Granite"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "38",
+            "region": "Granite"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Granite"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "14",
+            "region": "Granite"
+          }
+        ],
+        "unit": "credits"
+      }
+    ],
+    "table_queries": {
+      "granite_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "granite_ledger:1",
+        "granite_ledger:2",
+        "granite_ledger:3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "59"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "59"
+    },
+    "token_budget": 16,
+    "synthetic": true
+  },
+  {
+    "id": "technology-factual",
+    "domain": "technology",
+    "split": "evaluation",
+    "family": "factual",
+    "query": "Who coordinates Quartz batch, according to the memo?",
+    "text": "The Quartz batch coordinator is the Quartz operations team. The draft Quartz batch operations memo was replaced by the signed memo. The signed Quartz batch memo uses the Quartz ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Quartz operations team"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "technology-summary",
+    "domain": "technology",
+    "split": "development",
+    "family": "summary",
+    "query": "Summarize the Quartz batch memo, including the coordinator and signed protocol.",
+    "text": "The Quartz batch coordinator is the Quartz operations team. The draft Quartz batch operations memo was replaced by the signed memo. The signed Quartz batch memo uses the Quartz ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Quartz operations team"
+      ],
+      [
+        "Quartz ledger protocol"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "technology-visual",
+    "domain": "technology",
+    "split": "development",
+    "family": "visual",
+    "query": "What Q2 value does the Quartz batch chart show?",
+    "text": "",
+    "images": [
+      {
+        "id": "technology-visual-primary",
+        "title": "Quartz quarterly batch",
+        "values": [
+          15,
+          84
+        ],
+        "caption": "Quartz batch quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "technology-visual-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "image": [
+        "technology-visual-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "84"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "chart_q2": "84"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "technology-aggregation",
+    "domain": "technology",
+    "split": "evaluation",
+    "family": "aggregation",
+    "query": "What is the Q1 2025 total quantity in the Quartz ledger, in jobs?",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "quartz_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "28",
+            "region": "Quartz"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "43",
+            "region": "Quartz"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Quartz"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "15",
+            "region": "Quartz"
+          },
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "28",
+            "region": "Quartz"
+          }
+        ],
+        "unit": "jobs"
+      }
+    ],
+    "table_queries": {
+      "quartz_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "quartz_ledger:1",
+        "quartz_ledger:2",
+        "quartz_ledger:3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "71"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "71"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "technology-temporal",
+    "domain": "technology",
+    "split": "evaluation",
+    "family": "temporal",
+    "query": "Compare total Quartz batch ledger quantity between Q1 2025 and Q2 2025. Report both totals.",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "quartz_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "28",
+            "region": "Quartz",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "43",
+            "region": "Quartz",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Quartz",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "15",
+            "region": "Quartz",
+            "quarter": "Q2"
+          }
+        ],
+        "unit": "jobs"
+      }
+    ],
+    "table_queries": {
+      "quartz_ledger": {
+        "aggregation": {
+          "operation": "compare",
+          "column": "quantity",
+          "group_by": [
+            "quarter"
+          ],
+          "baseline": "Q1",
+          "target": "Q2"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "quartz_ledger:1",
+        "quartz_ledger:2",
+        "quartz_ledger:3",
+        "quartz_ledger:4"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "71"
+      ],
+      [
+        "15"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "71",
+      "q2_total": "15"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "technology-text_table",
+    "domain": "technology",
+    "split": "development",
+    "family": "text_table",
+    "query": "What is the Q1 2025 total quantity in the Quartz ledger, in jobs? What protocol does the signed Quartz batch memo use?",
+    "text": "The Quartz batch coordinator is the Quartz operations team. The draft Quartz batch operations memo was replaced by the signed memo. The signed Quartz batch memo uses the Quartz ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [
+      {
+        "id": "quartz_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "28",
+            "region": "Quartz"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "43",
+            "region": "Quartz"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Quartz"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "15",
+            "region": "Quartz"
+          }
+        ],
+        "unit": "jobs"
+      }
+    ],
+    "table_queries": {
+      "quartz_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "quartz_ledger:1",
+        "quartz_ledger:2",
+        "quartz_ledger:3"
+      ],
+      "text": [
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "71"
+      ],
+      [
+        "Quartz ledger protocol"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "71"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "technology-text_image",
+    "domain": "technology",
+    "split": "evaluation",
+    "family": "text_image",
+    "query": "What protocol does the signed Quartz batch memo use? What Q2 value does the Quartz batch chart show?",
+    "text": "The Quartz batch coordinator is the Quartz operations team. The draft Quartz batch operations memo was replaced by the signed memo. The signed Quartz batch memo uses the Quartz ledger protocol. The storage closet contains spare furniture.",
+    "images": [
+      {
+        "id": "technology-text_image-primary",
+        "title": "Quartz quarterly batch",
+        "values": [
+          15,
+          84
+        ],
+        "caption": "Quartz batch quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "technology-text_image-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "3"
+      ],
+      "image": [
+        "technology-text_image-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Quartz ledger protocol"
+      ],
+      [
+        "84"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "chart_q2": "84"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "technology-three_modalities",
+    "domain": "technology",
+    "split": "evaluation",
+    "family": "three_modalities",
+    "query": "What is the Q1 2025 total quantity in the Quartz ledger, in jobs? What protocol does the signed Quartz batch memo use? What Q2 value does the Quartz batch chart show?",
+    "text": "The Quartz batch coordinator is the Quartz operations team. The draft Quartz batch operations memo was replaced by the signed memo. The signed Quartz batch memo uses the Quartz ledger protocol. The storage closet contains spare furniture.",
+    "images": [
+      {
+        "id": "technology-three_modalities-primary",
+        "title": "Quartz quarterly batch",
+        "values": [
+          15,
+          84
+        ],
+        "caption": "Quartz batch quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "technology-three_modalities-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [
+      {
+        "id": "quartz_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "28",
+            "region": "Quartz"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "43",
+            "region": "Quartz"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Quartz"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "15",
+            "region": "Quartz"
+          }
+        ],
+        "unit": "jobs"
+      }
+    ],
+    "table_queries": {
+      "quartz_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "quartz_ledger:1",
+        "quartz_ledger:2",
+        "quartz_ledger:3"
+      ],
+      "text": [
+        "3"
+      ],
+      "image": [
+        "technology-three_modalities-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "71"
+      ],
+      [
+        "Quartz ledger protocol"
+      ],
+      [
+        "84"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "71",
+      "chart_q2": "84"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "technology-conflict",
+    "domain": "technology",
+    "split": "evaluation",
+    "family": "conflict",
+    "query": "According to the signed Quartz batch memo, what April quantity supersedes the draft?",
+    "text": "The draft Quartz batch memo records 28 jobs in April. The signed Quartz batch memo records 43 jobs in April. The signed Quartz batch memo records 28 jobs in March. September filing is unrelated.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "2"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "43"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "signed_april": "43"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "technology-near_duplicate",
+    "domain": "technology",
+    "split": "development",
+    "family": "near_duplicate",
+    "query": "Compare March and April quantities in the signed Quartz batch memo.",
+    "text": "The draft Quartz batch memo records 28 jobs in April. The signed Quartz batch memo records 43 jobs in April. The signed Quartz batch memo records 28 jobs in March. September filing is unrelated.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "2",
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "28"
+      ],
+      [
+        "43"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "signed_march": "28",
+      "signed_april": "43"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "technology-ambiguous",
+    "domain": "technology",
+    "split": "evaluation",
+    "family": "ambiguous",
+    "query": "What should we use for the Quartz batch figure?",
+    "text": "The Quartz batch draft lists a target and actual quantity. The query must specify target or actual before choosing a figure.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "2"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "target"
+      ],
+      [
+        "actual"
+      ],
+      [
+        "specify",
+        "clarify",
+        "ambiguous",
+        "which"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "technology-strict_budget",
+    "domain": "technology",
+    "split": "evaluation",
+    "family": "strict_budget",
+    "query": "What is the Q1 2025 total quantity in the Quartz ledger, in jobs?",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "quartz_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "28",
+            "region": "Quartz"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "43",
+            "region": "Quartz"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Quartz"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "15",
+            "region": "Quartz"
+          }
+        ],
+        "unit": "jobs"
+      }
+    ],
+    "table_queries": {
+      "quartz_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "quartz_ledger:1",
+        "quartz_ledger:2",
+        "quartz_ledger:3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "71"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "71"
+    },
+    "token_budget": 16,
+    "synthetic": true
+  },
+  {
+    "id": "education-factual",
+    "domain": "education",
+    "split": "evaluation",
+    "family": "factual",
+    "query": "Who coordinates Maple workshop, according to the memo?",
+    "text": "The Maple workshop coordinator is the Maple operations team. The draft Maple workshop operations memo was replaced by the signed memo. The signed Maple workshop memo uses the Maple ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Maple operations team"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "education-summary",
+    "domain": "education",
+    "split": "development",
+    "family": "summary",
+    "query": "Summarize the Maple workshop memo, including the coordinator and signed protocol.",
+    "text": "The Maple workshop coordinator is the Maple operations team. The draft Maple workshop operations memo was replaced by the signed memo. The signed Maple workshop memo uses the Maple ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Maple operations team"
+      ],
+      [
+        "Maple ledger protocol"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "education-visual",
+    "domain": "education",
+    "split": "development",
+    "family": "visual",
+    "query": "What Q2 value does the Maple workshop chart show?",
+    "text": "",
+    "images": [
+      {
+        "id": "education-visual-primary",
+        "title": "Maple quarterly workshop",
+        "values": [
+          16,
+          95
+        ],
+        "caption": "Maple workshop quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "education-visual-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "image": [
+        "education-visual-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "95"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "chart_q2": "95"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "education-aggregation",
+    "domain": "education",
+    "split": "evaluation",
+    "family": "aggregation",
+    "query": "What is the Q1 2025 total quantity in the Maple ledger, in seats?",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "maple_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "35",
+            "region": "Maple"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "48",
+            "region": "Maple"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Maple"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "16",
+            "region": "Maple"
+          },
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "35",
+            "region": "Maple"
+          }
+        ],
+        "unit": "seats"
+      }
+    ],
+    "table_queries": {
+      "maple_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "maple_ledger:1",
+        "maple_ledger:2",
+        "maple_ledger:3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "83"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "83"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "education-temporal",
+    "domain": "education",
+    "split": "evaluation",
+    "family": "temporal",
+    "query": "Compare total Maple workshop ledger quantity between Q1 2025 and Q2 2025. Report both totals.",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "maple_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "35",
+            "region": "Maple",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "48",
+            "region": "Maple",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Maple",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "16",
+            "region": "Maple",
+            "quarter": "Q2"
+          }
+        ],
+        "unit": "seats"
+      }
+    ],
+    "table_queries": {
+      "maple_ledger": {
+        "aggregation": {
+          "operation": "compare",
+          "column": "quantity",
+          "group_by": [
+            "quarter"
+          ],
+          "baseline": "Q1",
+          "target": "Q2"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "maple_ledger:1",
+        "maple_ledger:2",
+        "maple_ledger:3",
+        "maple_ledger:4"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "83"
+      ],
+      [
+        "16"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "83",
+      "q2_total": "16"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "education-text_table",
+    "domain": "education",
+    "split": "development",
+    "family": "text_table",
+    "query": "What is the Q1 2025 total quantity in the Maple ledger, in seats? What protocol does the signed Maple workshop memo use?",
+    "text": "The Maple workshop coordinator is the Maple operations team. The draft Maple workshop operations memo was replaced by the signed memo. The signed Maple workshop memo uses the Maple ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [
+      {
+        "id": "maple_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "35",
+            "region": "Maple"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "48",
+            "region": "Maple"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Maple"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "16",
+            "region": "Maple"
+          }
+        ],
+        "unit": "seats"
+      }
+    ],
+    "table_queries": {
+      "maple_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "maple_ledger:1",
+        "maple_ledger:2",
+        "maple_ledger:3"
+      ],
+      "text": [
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "83"
+      ],
+      [
+        "Maple ledger protocol"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "83"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "education-text_image",
+    "domain": "education",
+    "split": "evaluation",
+    "family": "text_image",
+    "query": "What protocol does the signed Maple workshop memo use? What Q2 value does the Maple workshop chart show?",
+    "text": "The Maple workshop coordinator is the Maple operations team. The draft Maple workshop operations memo was replaced by the signed memo. The signed Maple workshop memo uses the Maple ledger protocol. The storage closet contains spare furniture.",
+    "images": [
+      {
+        "id": "education-text_image-primary",
+        "title": "Maple quarterly workshop",
+        "values": [
+          16,
+          95
+        ],
+        "caption": "Maple workshop quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "education-text_image-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "3"
+      ],
+      "image": [
+        "education-text_image-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Maple ledger protocol"
+      ],
+      [
+        "95"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "chart_q2": "95"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "education-three_modalities",
+    "domain": "education",
+    "split": "evaluation",
+    "family": "three_modalities",
+    "query": "What is the Q1 2025 total quantity in the Maple ledger, in seats? What protocol does the signed Maple workshop memo use? What Q2 value does the Maple workshop chart show?",
+    "text": "The Maple workshop coordinator is the Maple operations team. The draft Maple workshop operations memo was replaced by the signed memo. The signed Maple workshop memo uses the Maple ledger protocol. The storage closet contains spare furniture.",
+    "images": [
+      {
+        "id": "education-three_modalities-primary",
+        "title": "Maple quarterly workshop",
+        "values": [
+          16,
+          95
+        ],
+        "caption": "Maple workshop quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "education-three_modalities-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [
+      {
+        "id": "maple_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "35",
+            "region": "Maple"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "48",
+            "region": "Maple"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Maple"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "16",
+            "region": "Maple"
+          }
+        ],
+        "unit": "seats"
+      }
+    ],
+    "table_queries": {
+      "maple_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "maple_ledger:1",
+        "maple_ledger:2",
+        "maple_ledger:3"
+      ],
+      "text": [
+        "3"
+      ],
+      "image": [
+        "education-three_modalities-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "83"
+      ],
+      [
+        "Maple ledger protocol"
+      ],
+      [
+        "95"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "83",
+      "chart_q2": "95"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "education-conflict",
+    "domain": "education",
+    "split": "evaluation",
+    "family": "conflict",
+    "query": "According to the signed Maple workshop memo, what April quantity supersedes the draft?",
+    "text": "The draft Maple workshop memo records 35 seats in April. The signed Maple workshop memo records 48 seats in April. The signed Maple workshop memo records 35 seats in March. September filing is unrelated.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "2"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "48"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "signed_april": "48"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "education-near_duplicate",
+    "domain": "education",
+    "split": "development",
+    "family": "near_duplicate",
+    "query": "Compare March and April quantities in the signed Maple workshop memo.",
+    "text": "The draft Maple workshop memo records 35 seats in April. The signed Maple workshop memo records 48 seats in April. The signed Maple workshop memo records 35 seats in March. September filing is unrelated.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "2",
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "35"
+      ],
+      [
+        "48"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "signed_march": "35",
+      "signed_april": "48"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "education-ambiguous",
+    "domain": "education",
+    "split": "evaluation",
+    "family": "ambiguous",
+    "query": "What should we use for the Maple workshop figure?",
+    "text": "The Maple workshop draft lists a target and actual quantity. The query must specify target or actual before choosing a figure.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "2"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "target"
+      ],
+      [
+        "actual"
+      ],
+      [
+        "specify",
+        "clarify",
+        "ambiguous",
+        "which"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "education-strict_budget",
+    "domain": "education",
+    "split": "evaluation",
+    "family": "strict_budget",
+    "query": "What is the Q1 2025 total quantity in the Maple ledger, in seats?",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "maple_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "35",
+            "region": "Maple"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "48",
+            "region": "Maple"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Maple"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "16",
+            "region": "Maple"
+          }
+        ],
+        "unit": "seats"
+      }
+    ],
+    "table_queries": {
+      "maple_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "maple_ledger:1",
+        "maple_ledger:2",
+        "maple_ledger:3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "83"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "83"
+    },
+    "token_budget": 16,
+    "synthetic": true
+  },
+  {
+    "id": "healthcare-factual",
+    "domain": "healthcare",
+    "split": "evaluation",
+    "family": "factual",
+    "query": "Who coordinates Cedar scheduling, according to the memo?",
+    "text": "The Cedar scheduling coordinator is the Cedar operations team. The draft Cedar scheduling operations memo was replaced by the signed memo. The signed Cedar scheduling memo uses the Cedar ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Cedar operations team"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "healthcare-summary",
+    "domain": "healthcare",
+    "split": "development",
+    "family": "summary",
+    "query": "Summarize the Cedar scheduling memo, including the coordinator and signed protocol.",
+    "text": "The Cedar scheduling coordinator is the Cedar operations team. The draft Cedar scheduling operations memo was replaced by the signed memo. The signed Cedar scheduling memo uses the Cedar ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Cedar operations team"
+      ],
+      [
+        "Cedar ledger protocol"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "healthcare-visual",
+    "domain": "healthcare",
+    "split": "development",
+    "family": "visual",
+    "query": "What Q2 value does the Cedar scheduling chart show?",
+    "text": "",
+    "images": [
+      {
+        "id": "healthcare-visual-primary",
+        "title": "Cedar quarterly scheduling",
+        "values": [
+          17,
+          106
+        ],
+        "caption": "Cedar scheduling quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "healthcare-visual-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "image": [
+        "healthcare-visual-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "106"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "chart_q2": "106"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "healthcare-aggregation",
+    "domain": "healthcare",
+    "split": "evaluation",
+    "family": "aggregation",
+    "query": "What is the Q1 2025 total quantity in the Cedar ledger, in slots?",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "cedar_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "42",
+            "region": "Cedar"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "53",
+            "region": "Cedar"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Cedar"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "17",
+            "region": "Cedar"
+          },
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "42",
+            "region": "Cedar"
+          }
+        ],
+        "unit": "slots"
+      }
+    ],
+    "table_queries": {
+      "cedar_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "cedar_ledger:1",
+        "cedar_ledger:2",
+        "cedar_ledger:3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "95"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "95"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "healthcare-temporal",
+    "domain": "healthcare",
+    "split": "evaluation",
+    "family": "temporal",
+    "query": "Compare total Cedar scheduling ledger quantity between Q1 2025 and Q2 2025. Report both totals.",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "cedar_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "42",
+            "region": "Cedar",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "53",
+            "region": "Cedar",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Cedar",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "17",
+            "region": "Cedar",
+            "quarter": "Q2"
+          }
+        ],
+        "unit": "slots"
+      }
+    ],
+    "table_queries": {
+      "cedar_ledger": {
+        "aggregation": {
+          "operation": "compare",
+          "column": "quantity",
+          "group_by": [
+            "quarter"
+          ],
+          "baseline": "Q1",
+          "target": "Q2"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "cedar_ledger:1",
+        "cedar_ledger:2",
+        "cedar_ledger:3",
+        "cedar_ledger:4"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "95"
+      ],
+      [
+        "17"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "95",
+      "q2_total": "17"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "healthcare-text_table",
+    "domain": "healthcare",
+    "split": "development",
+    "family": "text_table",
+    "query": "What is the Q1 2025 total quantity in the Cedar ledger, in slots? What protocol does the signed Cedar scheduling memo use?",
+    "text": "The Cedar scheduling coordinator is the Cedar operations team. The draft Cedar scheduling operations memo was replaced by the signed memo. The signed Cedar scheduling memo uses the Cedar ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [
+      {
+        "id": "cedar_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "42",
+            "region": "Cedar"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "53",
+            "region": "Cedar"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Cedar"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "17",
+            "region": "Cedar"
+          }
+        ],
+        "unit": "slots"
+      }
+    ],
+    "table_queries": {
+      "cedar_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "cedar_ledger:1",
+        "cedar_ledger:2",
+        "cedar_ledger:3"
+      ],
+      "text": [
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "95"
+      ],
+      [
+        "Cedar ledger protocol"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "95"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "healthcare-text_image",
+    "domain": "healthcare",
+    "split": "evaluation",
+    "family": "text_image",
+    "query": "What protocol does the signed Cedar scheduling memo use? What Q2 value does the Cedar scheduling chart show?",
+    "text": "The Cedar scheduling coordinator is the Cedar operations team. The draft Cedar scheduling operations memo was replaced by the signed memo. The signed Cedar scheduling memo uses the Cedar ledger protocol. The storage closet contains spare furniture.",
+    "images": [
+      {
+        "id": "healthcare-text_image-primary",
+        "title": "Cedar quarterly scheduling",
+        "values": [
+          17,
+          106
+        ],
+        "caption": "Cedar scheduling quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "healthcare-text_image-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "3"
+      ],
+      "image": [
+        "healthcare-text_image-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Cedar ledger protocol"
+      ],
+      [
+        "106"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "chart_q2": "106"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "healthcare-three_modalities",
+    "domain": "healthcare",
+    "split": "evaluation",
+    "family": "three_modalities",
+    "query": "What is the Q1 2025 total quantity in the Cedar ledger, in slots? What protocol does the signed Cedar scheduling memo use? What Q2 value does the Cedar scheduling chart show?",
+    "text": "The Cedar scheduling coordinator is the Cedar operations team. The draft Cedar scheduling operations memo was replaced by the signed memo. The signed Cedar scheduling memo uses the Cedar ledger protocol. The storage closet contains spare furniture.",
+    "images": [
+      {
+        "id": "healthcare-three_modalities-primary",
+        "title": "Cedar quarterly scheduling",
+        "values": [
+          17,
+          106
+        ],
+        "caption": "Cedar scheduling quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "healthcare-three_modalities-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [
+      {
+        "id": "cedar_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "42",
+            "region": "Cedar"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "53",
+            "region": "Cedar"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Cedar"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "17",
+            "region": "Cedar"
+          }
+        ],
+        "unit": "slots"
+      }
+    ],
+    "table_queries": {
+      "cedar_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "cedar_ledger:1",
+        "cedar_ledger:2",
+        "cedar_ledger:3"
+      ],
+      "text": [
+        "3"
+      ],
+      "image": [
+        "healthcare-three_modalities-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "95"
+      ],
+      [
+        "Cedar ledger protocol"
+      ],
+      [
+        "106"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "95",
+      "chart_q2": "106"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "healthcare-conflict",
+    "domain": "healthcare",
+    "split": "evaluation",
+    "family": "conflict",
+    "query": "According to the signed Cedar scheduling memo, what April quantity supersedes the draft?",
+    "text": "The draft Cedar scheduling memo records 42 slots in April. The signed Cedar scheduling memo records 53 slots in April. The signed Cedar scheduling memo records 42 slots in March. September filing is unrelated.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "2"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "53"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "signed_april": "53"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "healthcare-near_duplicate",
+    "domain": "healthcare",
+    "split": "development",
+    "family": "near_duplicate",
+    "query": "Compare March and April quantities in the signed Cedar scheduling memo.",
+    "text": "The draft Cedar scheduling memo records 42 slots in April. The signed Cedar scheduling memo records 53 slots in April. The signed Cedar scheduling memo records 42 slots in March. September filing is unrelated.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "2",
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "42"
+      ],
+      [
+        "53"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "signed_march": "42",
+      "signed_april": "53"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "healthcare-ambiguous",
+    "domain": "healthcare",
+    "split": "evaluation",
+    "family": "ambiguous",
+    "query": "What should we use for the Cedar scheduling figure?",
+    "text": "The Cedar scheduling draft lists a target and actual quantity. The query must specify target or actual before choosing a figure.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "2"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "target"
+      ],
+      [
+        "actual"
+      ],
+      [
+        "specify",
+        "clarify",
+        "ambiguous",
+        "which"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "healthcare-strict_budget",
+    "domain": "healthcare",
+    "split": "evaluation",
+    "family": "strict_budget",
+    "query": "What is the Q1 2025 total quantity in the Cedar ledger, in slots?",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "cedar_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "42",
+            "region": "Cedar"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "53",
+            "region": "Cedar"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Cedar"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "17",
+            "region": "Cedar"
+          }
+        ],
+        "unit": "slots"
+      }
+    ],
+    "table_queries": {
+      "cedar_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "cedar_ledger:1",
+        "cedar_ledger:2",
+        "cedar_ledger:3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "95"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "95"
+    },
+    "token_budget": 16,
+    "synthetic": true
+  },
+  {
+    "id": "environment-factual",
+    "domain": "environment",
+    "split": "evaluation",
+    "family": "factual",
+    "query": "Who coordinates Alder sampling, according to the memo?",
+    "text": "The Alder sampling coordinator is the Alder operations team. The draft Alder sampling operations memo was replaced by the signed memo. The signed Alder sampling memo uses the Alder ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Alder operations team"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "environment-summary",
+    "domain": "environment",
+    "split": "development",
+    "family": "summary",
+    "query": "Summarize the Alder sampling memo, including the coordinator and signed protocol.",
+    "text": "The Alder sampling coordinator is the Alder operations team. The draft Alder sampling operations memo was replaced by the signed memo. The signed Alder sampling memo uses the Alder ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Alder operations team"
+      ],
+      [
+        "Alder ledger protocol"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "environment-visual",
+    "domain": "environment",
+    "split": "development",
+    "family": "visual",
+    "query": "What Q2 value does the Alder sampling chart show?",
+    "text": "",
+    "images": [
+      {
+        "id": "environment-visual-primary",
+        "title": "Alder quarterly sampling",
+        "values": [
+          18,
+          117
+        ],
+        "caption": "Alder sampling quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "environment-visual-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "image": [
+        "environment-visual-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "117"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "chart_q2": "117"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "environment-aggregation",
+    "domain": "environment",
+    "split": "development",
+    "family": "aggregation",
+    "query": "What is the Q1 2025 total quantity in the Alder ledger, in samples?",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "alder_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "49",
+            "region": "Alder"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "58",
+            "region": "Alder"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Alder"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "18",
+            "region": "Alder"
+          },
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "49",
+            "region": "Alder"
+          }
+        ],
+        "unit": "samples"
+      }
+    ],
+    "table_queries": {
+      "alder_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "alder_ledger:1",
+        "alder_ledger:2",
+        "alder_ledger:3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "107"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "107"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "environment-temporal",
+    "domain": "environment",
+    "split": "evaluation",
+    "family": "temporal",
+    "query": "Compare total Alder sampling ledger quantity between Q1 2025 and Q2 2025. Report both totals.",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "alder_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "49",
+            "region": "Alder",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "58",
+            "region": "Alder",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Alder",
+            "quarter": "Q1"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "18",
+            "region": "Alder",
+            "quarter": "Q2"
+          }
+        ],
+        "unit": "samples"
+      }
+    ],
+    "table_queries": {
+      "alder_ledger": {
+        "aggregation": {
+          "operation": "compare",
+          "column": "quantity",
+          "group_by": [
+            "quarter"
+          ],
+          "baseline": "Q1",
+          "target": "Q2"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "alder_ledger:1",
+        "alder_ledger:2",
+        "alder_ledger:3",
+        "alder_ledger:4"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "107"
+      ],
+      [
+        "18"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "107",
+      "q2_total": "18"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "environment-text_table",
+    "domain": "environment",
+    "split": "development",
+    "family": "text_table",
+    "query": "What is the Q1 2025 total quantity in the Alder ledger, in samples? What protocol does the signed Alder sampling memo use?",
+    "text": "The Alder sampling coordinator is the Alder operations team. The draft Alder sampling operations memo was replaced by the signed memo. The signed Alder sampling memo uses the Alder ledger protocol. The storage closet contains spare furniture.",
+    "images": [],
+    "tables": [
+      {
+        "id": "alder_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "49",
+            "region": "Alder"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "58",
+            "region": "Alder"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Alder"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "18",
+            "region": "Alder"
+          }
+        ],
+        "unit": "samples"
+      }
+    ],
+    "table_queries": {
+      "alder_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "alder_ledger:1",
+        "alder_ledger:2",
+        "alder_ledger:3"
+      ],
+      "text": [
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "107"
+      ],
+      [
+        "Alder ledger protocol"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "107"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "environment-text_image",
+    "domain": "environment",
+    "split": "evaluation",
+    "family": "text_image",
+    "query": "What protocol does the signed Alder sampling memo use? What Q2 value does the Alder sampling chart show?",
+    "text": "The Alder sampling coordinator is the Alder operations team. The draft Alder sampling operations memo was replaced by the signed memo. The signed Alder sampling memo uses the Alder ledger protocol. The storage closet contains spare furniture.",
+    "images": [
+      {
+        "id": "environment-text_image-primary",
+        "title": "Alder quarterly sampling",
+        "values": [
+          18,
+          117
+        ],
+        "caption": "Alder sampling quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "environment-text_image-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "3"
+      ],
+      "image": [
+        "environment-text_image-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "Alder ledger protocol"
+      ],
+      [
+        "117"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "chart_q2": "117"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "environment-three_modalities",
+    "domain": "environment",
+    "split": "evaluation",
+    "family": "three_modalities",
+    "query": "What is the Q1 2025 total quantity in the Alder ledger, in samples? What protocol does the signed Alder sampling memo use? What Q2 value does the Alder sampling chart show?",
+    "text": "The Alder sampling coordinator is the Alder operations team. The draft Alder sampling operations memo was replaced by the signed memo. The signed Alder sampling memo uses the Alder ledger protocol. The storage closet contains spare furniture.",
+    "images": [
+      {
+        "id": "environment-three_modalities-primary",
+        "title": "Alder quarterly sampling",
+        "values": [
+          18,
+          117
+        ],
+        "caption": "Alder sampling quarterly chart",
+        "extracted_text": ""
+      },
+      {
+        "id": "environment-three_modalities-secondary",
+        "title": "Unrelated training chart",
+        "values": [
+          43,
+          12
+        ],
+        "caption": "Unrelated training exercise",
+        "extracted_text": ""
+      }
+    ],
+    "tables": [
+      {
+        "id": "alder_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "49",
+            "region": "Alder"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "58",
+            "region": "Alder"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Alder"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "18",
+            "region": "Alder"
+          }
+        ],
+        "unit": "samples"
+      }
+    ],
+    "table_queries": {
+      "alder_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "alder_ledger:1",
+        "alder_ledger:2",
+        "alder_ledger:3"
+      ],
+      "text": [
+        "3"
+      ],
+      "image": [
+        "environment-three_modalities-primary"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "107"
+      ],
+      [
+        "Alder ledger protocol"
+      ],
+      [
+        "117"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "107",
+      "chart_q2": "117"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "environment-conflict",
+    "domain": "environment",
+    "split": "evaluation",
+    "family": "conflict",
+    "query": "According to the signed Alder sampling memo, what April quantity supersedes the draft?",
+    "text": "The draft Alder sampling memo records 49 samples in April. The signed Alder sampling memo records 58 samples in April. The signed Alder sampling memo records 49 samples in March. September filing is unrelated.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "2"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "58"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "signed_april": "58"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "environment-near_duplicate",
+    "domain": "environment",
+    "split": "development",
+    "family": "near_duplicate",
+    "query": "Compare March and April quantities in the signed Alder sampling memo.",
+    "text": "The draft Alder sampling memo records 49 samples in April. The signed Alder sampling memo records 58 samples in April. The signed Alder sampling memo records 49 samples in March. September filing is unrelated.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "2",
+        "3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "49"
+      ],
+      [
+        "58"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "signed_march": "49",
+      "signed_april": "58"
+    },
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "environment-ambiguous",
+    "domain": "environment",
+    "split": "evaluation",
+    "family": "ambiguous",
+    "query": "What should we use for the Alder sampling figure?",
+    "text": "The Alder sampling draft lists a target and actual quantity. The query must specify target or actual before choosing a figure.",
+    "images": [],
+    "tables": [],
+    "table_queries": {},
+    "required_evidence": {
+      "text": [
+        "1",
+        "2"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "target"
+      ],
+      [
+        "actual"
+      ],
+      [
+        "specify",
+        "clarify",
+        "ambiguous",
+        "which"
+      ]
+    ],
+    "numerical_ground_truth": {},
+    "token_budget": 160,
+    "synthetic": true
+  },
+  {
+    "id": "environment-strict_budget",
+    "domain": "environment",
+    "split": "evaluation",
+    "family": "strict_budget",
+    "query": "What is the Q1 2025 total quantity in the Alder ledger, in samples?",
+    "text": "",
+    "images": [],
+    "tables": [
+      {
+        "id": "alder_ledger",
+        "records": [
+          {
+            "record_id": "a",
+            "date": "2025-01-09",
+            "quantity": "49",
+            "region": "Alder"
+          },
+          {
+            "record_id": "b",
+            "date": "2025-02-11",
+            "quantity": "58",
+            "region": "Alder"
+          },
+          {
+            "record_id": "c",
+            "date": "2025-03-14",
+            "quantity": null,
+            "region": "Alder"
+          },
+          {
+            "record_id": "d",
+            "date": "2025-05-03",
+            "quantity": "18",
+            "region": "Alder"
+          }
+        ],
+        "unit": "samples"
+      }
+    ],
+    "table_queries": {
+      "alder_ledger": {
+        "filters": [
+          {
+            "column": "date",
+            "op": "quarter",
+            "value": "2025 Q1"
+          }
+        ],
+        "aggregation": {
+          "operation": "sum",
+          "column": "quantity"
+        }
+      }
+    },
+    "required_evidence": {
+      "table": [
+        "alder_ledger:1",
+        "alder_ledger:2",
+        "alder_ledger:3"
+      ]
+    },
+    "expected_answer_groups": [
+      [
+        "107"
+      ]
+    ],
+    "numerical_ground_truth": {
+      "q1_total": "107"
+    },
+    "token_budget": 16,
+    "synthetic": true
+  }
+]
