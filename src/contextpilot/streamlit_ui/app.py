@@ -136,10 +136,11 @@ def main(root: Path):
         authenticate(runtime, access_code)
     expiry_clock()
     key = config_value("CP_GEMINI_API_KEY")
+    public_gemini = open_demo and config_value("CP_STREAMLIT_PUBLIC_GEMINI").casefold() in {"1", "true"}
     models = {"ollama": config_value("CP_OLLAMA_MODEL", "gemma3:4b"),
               "gemini": config_value("CP_GEMINI_MODEL", "gemini-3.5-flash-lite")}
-    modes = ["disabled", *(["ollama"] if local else []), *(["gemini"] if key and not open_demo else [])]
-    mode = st.session_state.get("provider", "disabled")
+    modes = ["disabled", *(["ollama"] if local else []), *(["gemini"] if key and (not open_demo or public_gemini) else [])]
+    mode = st.session_state.get("provider", "gemini" if public_gemini and key else "disabled")
     if mode not in modes:
         mode = "disabled"
         st.session_state["provider"] = mode
@@ -161,7 +162,7 @@ def main(root: Path):
         overview(directory, LABELS[mode], runtime.pool)
     elif page == "Query Playground":
         playground(runtime, root, mode, models.get(mode, ""), key,
-                   config_value("CP_OLLAMA_URL", "http://127.0.0.1:11434"))
+                   config_value("CP_OLLAMA_URL", "http://127.0.0.1:11434"), public_gemini=public_gemini)
     elif page == "Optimization Explorer":
         explorer(data, st.session_state.get("result_thumbnails", {}))
     elif page == "Analytics Dashboard":

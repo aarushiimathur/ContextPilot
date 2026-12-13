@@ -19,6 +19,9 @@ from contextpilot.api.service import ModelPool, OptimizationService, available_s
 from contextpilot.api.uploads import IMAGES, TABLES, TEXT, UploadStore
 from contextpilot.preprocessing.documents import DOCUMENT_FORMATS
 from contextpilot.providers.ollama_provider import OllamaProvider
+from contextpilot.streamlit_ui.public_gemini import (
+    MAX_GENERATION_OUTPUT, MAX_GENERATION_WINDOW, PublicGemini, PublicGeminiQuota,
+)
 
 
 FORMATS = sorted(extension[1:] for extension in set(IMAGES) | TEXT | TABLES | DOCUMENT_FORMATS)
@@ -73,6 +76,7 @@ class Runtime:
         self.workers = BoundedSemaphore(1)
         self.requests = RateWindow(20)
         self.access_attempts = RateWindow(30)
+        self.public_gemini = PublicGeminiQuota()
 
     @staticmethod
     def provider(mode, model, key, url):
@@ -147,7 +151,8 @@ class Runtime:
             return self.preview(store, uploads)
 
     def run(self, files, query, text, options, captions, plans, *, action, mode="disabled", model="",
-            key=None, url="http://127.0.0.1:11434", consent=False, output=256, progress=lambda _: None):
+            key=None, url="http://127.0.0.1:11434", consent=False, output=256,
+            public_gemini_session=None, progress=lambda _: None):
         if mode == "gemini" and action != "optimize" and not consent:
             raise ApiError(403, "consent_required", "Confirm external processing before sending evidence to Gemini.")
         if not query.strip() or len(query) > 4000 or len(text) > 24_000:
@@ -173,6 +178,12 @@ class Runtime:
                 "provider": use_provider, "provider_models": [selected], "gemini_model": selected,
             })
             provider = self.provider_factory(use_provider, selected, key, url)
+            if use_provider == "gemini" and public_gemini_session is not None:
+                output = min(output, MAX_GENERATION_OUTPUT)
+                config.model_window = min(config.model_window, MAX_GENERATION_WINDOW)
+                if provider is not None:
+                    provider = PublicGemini(provider, self.public_gemini, public_gemini_session,
+                                            calls=2 if action == "compare" else 1)
             service = OptimizationService(config, store, root, engine_factory=self.engine,
                                           provider_factory=lambda _: provider, model_pool=self.pool)
             payload = OptimizeRequest(

@@ -1,5 +1,6 @@
 import io
 import json
+from collections import deque
 from pathlib import Path
 
 import pytest
@@ -65,12 +66,97 @@ def test_open_hosted_workspace_excludes_gemini(monkeypatch, runtime):
 
     monkeypatch.setenv("CP_STREAMLIT_LOCAL", "false")
     monkeypatch.setenv("CP_STREAMLIT_PUBLIC_OPTIMIZATION", "true")
+    monkeypatch.delenv("CP_STREAMLIT_PUBLIC_GEMINI", raising=False)
     monkeypatch.setenv("CP_GEMINI_API_KEY", "test-key")
     monkeypatch.setattr(app, "get_runtime", lambda: runtime)
     page = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=30).run()
     page.sidebar.radio[0].set_value("Settings").run()
     provider = next(widget for widget in page.radio if widget.label == "Language model provider")
     assert provider.options == ["Optimization only"]
+
+
+@pytest.mark.parametrize("action", ["Optimize & generate", "Compare baseline"])
+def test_public_gemini_buttons_require_consent(monkeypatch, runtime, action):
+    from contextpilot.streamlit_ui import app
+
+    monkeypatch.setenv("CP_STREAMLIT_LOCAL", "false")
+    monkeypatch.setenv("CP_STREAMLIT_PUBLIC_OPTIMIZATION", "true")
+    monkeypatch.setenv("CP_STREAMLIT_PUBLIC_GEMINI", "true")
+    monkeypatch.setenv("CP_GEMINI_API_KEY", "mock-key")
+    monkeypatch.setattr(app, "get_runtime", lambda: runtime)
+    runtime.provider_factory = lambda *_: Provider()
+    app_test = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=30).run()
+    app_test.sidebar.radio[0].set_value("Query Playground").run()
+    app_test.text_area[0].input("Who approved it?")
+    app_test.text_area[1].input("Lee approved it.").run()
+
+    def button(label):
+        return next(widget for widget in app_test.button if widget.label == label)
+
+    assert button("Optimize & generate").disabled and button("Compare baseline").disabled
+    assert not button("Optimize context").disabled
+    app_test.checkbox[0].check().run()
+    assert not button("Optimize & generate").disabled and not button("Compare baseline").disabled
+    button(action).click().run()
+    assert not app_test.error and not app_test.exception
+    result = app_test.session_state["result"]
+    if action == "Compare baseline":
+        assert result["baseline"]["generation"]["input_tokens"] == 120
+        assert result["optimized"]["generation"]["output_tokens"] == 9
+        assert len(runtime.public_gemini.calls) == 2
+    else:
+        assert result["generation"]["output_tokens"] == 9
+        assert len(runtime.public_gemini.calls) == 1
+    app_test.text_area[1].input("Alex approved it.").run()
+    assert button("Optimize & generate").disabled
+
+
+def test_public_gemini_quota_and_optimization_fallback(runtime):
+    sent = []
+
+    class LimitedProvider(Provider):
+        def generate(self, query, context, image_paths=None, max_output_tokens=256):
+            sent.append(max_output_tokens)
+            raise ApiError(429, "provider_rate_limit", "Gemini quota exhausted.")
+
+    runtime.provider_factory = lambda *_: LimitedProvider()
+    args = ([], "Who approved it?", "Lee approved it.", {}, {}, {})
+    kwargs = {"mode": "gemini", "key": "mock", "consent": True, "output": 512}
+    comparison, _, _ = runtime.run(*args, action="compare", public_gemini_session=deque(), **kwargs)
+    assert sent == [256]
+    assert comparison["baseline"]["generation"]["error"]["code"] == "provider_rate_limit"
+    assert comparison["optimized"]["generation"]["error"]["code"] == "provider_rate_limit"
+    result, _, _ = runtime.run(*args, action="generate", public_gemini_session=deque(), **kwargs)
+    assert result["generation"]["error"]["code"] == "gemini_cooldown"
+    result, _, _ = runtime.run(*args, action="optimize", public_gemini_session=deque(), **kwargs)
+    assert result["generation"] is None and result["result"]["optimized_context"]
+    assert sent == [256]
+
+
+def test_public_rate_limits_reserve_comparisons_atomically(monkeypatch, runtime):
+    from contextpilot.streamlit_ui import public_gemini
+
+    quota = runtime.public_gemini
+    visitor = deque()
+    now = 100.0
+    monkeypatch.setattr(public_gemini.time, "monotonic", lambda: now)
+    quota.reserve(visitor, 1)
+    with pytest.raises(ApiError) as blocked:
+        quota.reserve(visitor, 2)
+    assert blocked.value.code == "gemini_minute_limit"
+    assert len(quota.calls) == len(visitor) == 1
+    quota.reserve(deque(), 2)
+    with pytest.raises(ApiError, match="Try again"):
+        quota.reserve(deque(), 2)
+    for _ in range(10):
+        now += 61
+        quota.reserve(deque(), 2)
+    with pytest.raises(ApiError, match="24-hour"):
+        quota.reserve(deque(), 2)
+    assert len(quota.calls) == 23
+    now += 86400
+    quota.reserve(visitor, 2)
+    assert len(quota.calls) == len(visitor) == 2
 
 
 def test_hosted_access_code_is_session_scoped(monkeypatch, runtime):

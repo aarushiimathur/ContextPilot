@@ -1,10 +1,12 @@
 import time
+from collections import deque
 from pathlib import Path
 
 import streamlit as st
 from pydantic import ValidationError
 
 from contextpilot.api.errors import ApiError
+from contextpilot.streamlit_ui.public_gemini import MAX_GENERATION_OUTPUT
 from contextpilot.streamlit_ui.runtime import (
     FORMATS, MAX_BYTES, MAX_FILES, MAX_IMAGES, MAX_OUTPUT, MAX_TOKENS, RateWindow, evidence_key, source_label,
 )
@@ -106,7 +108,7 @@ def inspect_controls(files):
     return plans
 
 
-def playground(runtime, root, mode, model, key, url):
+def playground(runtime, root, mode, model, key, url, *, public_gemini=False):
     st.title("Query Playground")
     st.caption("Upload evidence, review the extracted sources and choose how to use the context budget.")
     left, right = st.columns([3, 2], gap="large")
@@ -146,7 +148,9 @@ def playground(runtime, root, mode, model, key, url):
             tokens = st.number_input("Context token budget", 1, MAX_TOKENS, int(settings.get("token_budget", 512)))
             images = st.number_input("Maximum images", 0, MAX_IMAGES, int(settings.get("max_images", 4)))
             image_bytes = st.number_input("Image byte limit", 0, 8 * 1024**2, int(settings.get("max_image_bytes", 8 * 1024**2)))
-            output = st.number_input("Maximum model output tokens", 1, MAX_OUTPUT, int(settings.get("output", 256)))
+            output_limit = MAX_GENERATION_OUTPUT if public_gemini and mode == "gemini" else MAX_OUTPUT
+            output = st.number_input("Maximum model output tokens", 1, output_limit,
+                                     min(int(settings.get("output", 256)), output_limit))
             st.caption(f"Generation: {model if mode != 'disabled' else 'Optimization only'}.")
     options = {name: settings[name] for name in (
         "text_threshold", "image_threshold", "table_threshold", "text_weight", "image_weight", "table_weight",
@@ -177,10 +181,11 @@ def playground(runtime, root, mode, model, key, url):
         action = "optimize" if optimize else "generate" if generate else "compare" if compare else None
         if action:
             session_rate().take()
+            provider_session = st.session_state.setdefault("public_gemini_calls", deque()) if public_gemini else None
             with st.status("Preparing evidence…") as progress:
                 data, previews, thumbnails = runtime.run(
                     files, query, text, options, captions, plans, action=action, mode=mode, model=model,
-                    key=key, url=url, consent=consent, output=output,
+                    key=key, url=url, consent=consent, output=output, public_gemini_session=provider_session,
                     progress=lambda label: progress.update(label=label),
                 )
                 label = {"optimize": "Optimization complete", "generate": "Generation complete",
