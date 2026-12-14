@@ -1,3 +1,4 @@
+import logging
 import os
 import secrets
 import time
@@ -6,7 +7,9 @@ from pathlib import Path
 import streamlit as st
 from streamlit.errors import StreamlitSecretNotFoundError
 
+from contextpilot.api.config import DEFAULT_GEMINI_MODEL
 from contextpilot.api.errors import ApiError
+from contextpilot.providers.gemini_credentials import GEMINI_KEY, key_issue, resolve_gemini_key
 from contextpilot.streamlit_ui.playground import clear_evidence, playground
 from contextpilot.streamlit_ui.runtime import (
     MAX_IMAGES, MAX_OUTPUT, MAX_TOKENS, PROFILES, RETENTION_SECONDS, RateWindow, Runtime,
@@ -17,6 +20,7 @@ from contextpilot.streamlit_ui.views import analytics, benchmarks, explorer, ove
 PAGES = ("Overview", "Query Playground", "Optimization Explorer", "Analytics Dashboard",
          "Benchmark Dashboard", "Developer Documentation", "Settings")
 LABELS = {"disabled": "Optimization only", "ollama": "Local Ollama", "gemini": "Hosted Gemini"}
+logger = logging.getLogger(__name__)
 
 
 def config_value(name, default=""):
@@ -134,11 +138,23 @@ def main(root: Path):
     if not local and not open_demo:
         authenticate(runtime, access_code)
     expiry_clock()
-    key = config_value("CP_GEMINI_API_KEY").strip()
+    try:
+        hosted_key = st.secrets.get(GEMINI_KEY)
+    except StreamlitSecretNotFoundError:
+        hosted_key = None
+    credential = resolve_gemini_key({GEMINI_KEY: hosted_key})
+    issue = key_issue(credential.value)
+    key = credential.value if issue is None else ""
     gemini_opt_in = config_value("CP_STREAMLIT_PUBLIC_GEMINI").strip().casefold() in {"1", "true"}
+    if gemini_opt_in or credential.value:
+        diagnostic = (credential.source, issue, credential.conflicts, credential.present_variables)
+        if st.session_state.get("gemini_auth_diagnostic") != diagnostic:
+            st.session_state["gemini_auth_diagnostic"] = diagnostic
+            logger.info("Gemini credential source=%s validation=%s conflicts=%s other_variables_present=%s",
+                        *diagnostic)
     public_gemini = open_demo and gemini_opt_in and bool(key)
     models = {"ollama": config_value("CP_OLLAMA_MODEL", "gemma3:4b"),
-              "gemini": config_value("CP_GEMINI_MODEL", "gemini-3.5-flash-lite")}
+              "gemini": config_value("CP_GEMINI_MODEL", DEFAULT_GEMINI_MODEL).strip() or DEFAULT_GEMINI_MODEL}
     modes = ["gemini"] if public_gemini else ["disabled", *(["ollama"] if local else []),
                                               *(["gemini"] if key and not open_demo else [])]
     mode = "gemini" if public_gemini else st.session_state.get("provider", "disabled")
@@ -164,7 +180,9 @@ def main(root: Path):
     elif page == "Query Playground":
         if open_demo and not public_gemini:
             if gemini_opt_in:
-                st.info("Generation is unavailable. This deployment needs a Gemini server API key.")
+                st.info("Generation is unavailable. This deployment needs a Gemini server API key."
+                        if issue == "missing" else
+                        "Generation is unavailable. Configure a valid Gemini Developer API key in server secrets.")
             else:
                 st.info("Public Gemini generation is turned off for this deployment.")
         playground(runtime, root, mode, models.get(mode, ""), key,

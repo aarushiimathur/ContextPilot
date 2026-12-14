@@ -135,6 +135,34 @@ def test_public_gemini_missing_key_explains_disabled_buttons(monkeypatch, runtim
                if button.label in {"Optimize & generate", "Compare baseline"})
 
 
+def test_public_gemini_uses_streamlit_secret_over_environment(monkeypatch, runtime, caplog):
+    from contextpilot.streamlit_ui import app
+
+    monkeypatch.setenv("CP_STREAMLIT_LOCAL", "false")
+    monkeypatch.setenv("CP_STREAMLIT_PUBLIC_OPTIMIZATION", "true")
+    monkeypatch.setenv("CP_STREAMLIT_PUBLIC_GEMINI", "true")
+    monkeypatch.setenv("CP_GEMINI_API_KEY", "stale-environment-value")
+    monkeypatch.setattr(app, "get_runtime", lambda: runtime)
+    selected = []
+
+    def provider(mode, model, key, url):
+        selected.append(key)
+        return Provider()
+
+    runtime.provider_factory = provider
+    page = AppTest.from_file(str(ROOT / "streamlit_app.py"), default_timeout=30)
+    page.secrets["CP_GEMINI_API_KEY"] = " current-server-value "
+    page.run()
+    page.sidebar.radio[0].set_value("Query Playground").run()
+    page.text_area[0].input("Who approved the plan?")
+    page.text_area[1].input("Lee approved the plan.").run()
+    page.checkbox[0].check().run()
+    with caplog.at_level("INFO", logger=app.__name__):
+        next(button for button in page.button if button.label == "Optimize & generate").click().run()
+    assert selected == ["current-server-value"]
+    assert "current-server-value" not in caplog.text and "stale-environment-value" not in caplog.text
+
+
 def test_public_gemini_quota_and_optimization_fallback(runtime):
     sent = []
 
