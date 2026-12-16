@@ -210,3 +210,9 @@ The saved 60-case fast benchmark reports 34.67% mean estimated context reduction
 
 - [Architecture](docs/architecture.md)
 - [Testing and benchmark results](docs/testing.md)
+
+## Contributors
+1. Aarushi Mathur
+2. Mahi Jadeja
+3. Prisha Jaiswal
+4. Tanmay Joshi
